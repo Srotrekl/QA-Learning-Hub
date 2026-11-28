@@ -8,19 +8,15 @@ import dynamic from "next/dynamic";
 
 const SandpackProvider = dynamic(
   () => import("@codesandbox/sandpack-react").then((m) => m.SandpackProvider),
-  { ssr: false },
+  { ssr: false }
 );
 const SandpackCodeEditor = dynamic(
   () => import("@codesandbox/sandpack-react").then((m) => m.SandpackCodeEditor),
-  { ssr: false },
+  { ssr: false }
 );
 const SandpackConsole = dynamic(
   () => import("@codesandbox/sandpack-react").then((m) => m.SandpackConsole),
-  { ssr: false },
-);
-const SandpackPreview = dynamic(
-  () => import("@codesandbox/sandpack-react").then((m) => m.SandpackPreview),
-  { ssr: false },
+  { ssr: false }
 );
 
 // ─── Sandpack theme matching our dark design tokens ───────────────────────────
@@ -108,7 +104,9 @@ tests/test_example.py::test_delete_booking PASSED   [100%]
     <div className="flex flex-col gap-3">
       <div className="relative overflow-hidden rounded-md border border-[var(--color-border)] bg-[var(--color-bg-surface)]">
         <div className="flex items-center justify-between border-b border-[var(--color-border)] px-4 py-2">
-          <span className="font-mono text-xs text-[var(--color-text-muted)]">{example.language}</span>
+          <span className="font-mono text-xs text-[var(--color-text-muted)]">
+            {example.language}
+          </span>
           <button
             onClick={copy}
             aria-label="Copy code"
@@ -240,13 +238,9 @@ sys.stdout = _buf
         <button
           onClick={loadAndRun}
           disabled={status === "loading" || status === "running"}
-          className="rounded-md bg-[var(--color-accent)] px-4 py-2 font-mono text-sm font-semibold text-[#0d1117] transition-colors hover:bg-[var(--color-accent-hover)] disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+          className="rounded-md bg-[var(--color-accent)] px-4 py-2 font-mono text-sm font-semibold text-[#0d1117] transition-colors hover:bg-[var(--color-accent-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] disabled:opacity-50"
         >
-          {status === "loading"
-            ? "Loading Python…"
-            : status === "running"
-              ? "Running…"
-              : "▶ Run"}
+          {status === "loading" ? "Loading Python…" : status === "running" ? "Running…" : "▶ Run"}
         </button>
         {status === "loading" && (
           <span className="font-mono text-xs text-[var(--color-text-muted)]">

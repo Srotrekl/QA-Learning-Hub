@@ -247,7 +247,7 @@ console.log("\\nKey insight: severity is technical; priority is a business decis
     },
     {
       question:
-        "Which of the following is the most critical component missing from this bug report: \"Title: Login broken. Steps: Clicked login. Expected: Should work. Actual: Didn't work.\"",
+        'Which of the following is the most critical component missing from this bug report: "Title: Login broken. Steps: Clicked login. Expected: Should work. Actual: Didn\'t work."',
       options: [
         "A screenshot",
         "The browser and OS environment",
@@ -256,7 +256,7 @@ console.log("\\nKey insight: severity is technical; priority is a business decis
       ],
       correctIndex: 2,
       explanation:
-        "\"Clicked login\" is not reproducible — it starts from an unknown state, omits credentials, and gives no detail about which action triggered the failure. Without specific, numbered steps from a known starting point, a developer cannot reproduce the bug, making the report useless regardless of what other information is present.",
+        '"Clicked login" is not reproducible — it starts from an unknown state, omits credentials, and gives no detail about which action triggered the failure. Without specific, numbered steps from a known starting point, a developer cannot reproduce the bug, making the report useless regardless of what other information is present.',
     },
     {
       question:
@@ -276,13 +276,13 @@ console.log("\\nKey insight: severity is technical; priority is a business decis
         "You observe a failure during exploratory testing but cannot reproduce it after five more attempts. What should you do?",
       options: [
         "Discard it — if it cannot be reproduced it is not a bug",
-        "File a bug report immediately with \"steps: unknown\"",
+        'File a bug report immediately with "steps: unknown"',
         "File a bug report marked as intermittent, document your reproduction rate (0/5 follow-up attempts), include any evidence from the original occurrence, and note any conditions that might be relevant",
         "Wait until the bug reproduces consistently before reporting it",
       ],
       correctIndex: 2,
       explanation:
-        "Intermittent bugs are real bugs. They often indicate race conditions, memory issues, or timing dependencies. Filing with evidence (screenshot, log from the original failure) and reproduction rate (e.g. \"observed once, 0/5 follow-up attempts\") gives developers a signal to investigate even without a reliable reproduction path. Waiting for consistency can mean never filing it.",
+        'Intermittent bugs are real bugs. They often indicate race conditions, memory issues, or timing dependencies. Filing with evidence (screenshot, log from the original failure) and reproduction rate (e.g. "observed once, 0/5 follow-up attempts") gives developers a signal to investigate even without a reliable reproduction path. Waiting for consistency can mean never filing it.',
     },
     {
       question:
@@ -295,7 +295,7 @@ console.log("\\nKey insight: severity is technical; priority is a business decis
       ],
       correctIndex: 1,
       explanation:
-        "One bug, one report is a core principle. Two issues in one report cannot be independently prioritised, assigned to different developers, tracked separately through the lifecycle, or closed at different times. Combining them creates a report that is \"closed\" when only one issue is fixed — hiding the unresolved second issue.",
+        'One bug, one report is a core principle. Two issues in one report cannot be independently prioritised, assigned to different developers, tracked separately through the lifecycle, or closed at different times. Combining them creates a report that is "closed" when only one issue is fixed — hiding the unresolved second issue.',
     },
   ],
 

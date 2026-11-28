@@ -340,19 +340,16 @@ def test_delete_booking_without_auth_returns_403(created_booking_id: int):
 
   quiz: [
     {
-      question: "Which HTTP status code should a REST API return when a POST request creates a new resource successfully?",
-      options: [
-        "200 OK",
-        "201 Created",
-        "204 No Content",
-        "202 Accepted",
-      ],
+      question:
+        "Which HTTP status code should a REST API return when a POST request creates a new resource successfully?",
+      options: ["200 OK", "201 Created", "204 No Content", "202 Accepted"],
       correctIndex: 1,
       explanation:
         "201 Created is the correct response for a successful resource creation. 200 OK signals a successful read or update. 204 No Content is used for successful deletes with no response body. 202 Accepted means the request was accepted but processing is not yet complete.",
     },
     {
-      question: "What is the advantage of using pydantic for API response validation over manual field assertions?",
+      question:
+        "What is the advantage of using pydantic for API response validation over manual field assertions?",
       options: [
         "pydantic is faster at making HTTP requests than the requests library",
         "pydantic validates the full structure and types in one step, raising a detailed ValidationError on any mismatch",
@@ -376,7 +373,8 @@ def test_delete_booking_without_auth_returns_403(created_booking_id: int):
         "scope='session' means the fixture is set up once when the first test that needs it runs, and torn down after the last test in the session. It is ideal for expensive operations like obtaining an auth token — you pay the cost once and share the result across all tests.",
     },
     {
-      question: "You have 10 invalid payload variations to test against a POST endpoint. What is the most maintainable way to write these in pytest?",
+      question:
+        "You have 10 invalid payload variations to test against a POST endpoint. What is the most maintainable way to write these in pytest?",
       options: [
         "Write 10 separate test functions, one per payload",
         "Put all payloads in a single test function with a for loop",
@@ -388,7 +386,8 @@ def test_delete_booking_without_auth_returns_403(created_booking_id: int):
         "@pytest.mark.parametrize generates 10 independent test cases from one function. Each case has its own pass/fail result and a generated name in the report. A for loop inside a single test stops at the first failure and loses visibility into which inputs passed.",
     },
     {
-      question: "An API returns 200 OK for a POST request with a completely empty body, where required fields are missing. What is the correct QA response?",
+      question:
+        "An API returns 200 OK for a POST request with a completely empty body, where required fields are missing. What is the correct QA response?",
       options: [
         "Accept it — if the server returns 200, the behaviour is by definition correct",
         "Mark the test as skipped since the API is unpredictable",

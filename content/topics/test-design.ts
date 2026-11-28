@@ -179,12 +179,7 @@ for (const { isMember, cart, expected, rule } of cases) {
     {
       question:
         "A login form accepts passwords between 6 and 20 characters. Using boundary value analysis, which set of test values gives the best coverage?",
-      options: [
-        "5, 6, 7, 19, 20, 21",
-        "6, 12, 20",
-        "1, 10, 25",
-        "5, 10, 15, 20",
-      ],
+      options: ["5, 6, 7, 19, 20, 21", "6, 12, 20", "1, 10, 25", "5, 10, 15, 20"],
       correctIndex: 0,
       explanation:
         "BVA targets the boundaries and their immediate neighbours: 5 (just below min), 6 (min), 7 (just above min), 19 (just below max), 20 (max), 21 (just above max). Testing only 6, 12, 20 misses the off-by-one neighbours that reveal operator errors like > vs >=.",

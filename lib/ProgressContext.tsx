@@ -9,9 +9,7 @@ const ProgressContext = createContext<ProgressCtx | null>(null);
 
 export function ProgressProvider({ children }: { children: React.ReactNode }) {
   const progress = useProgress();
-  return (
-    <ProgressContext.Provider value={progress}>{children}</ProgressContext.Provider>
-  );
+  return <ProgressContext.Provider value={progress}>{children}</ProgressContext.Provider>;
 }
 
 export function useProgressContext() {

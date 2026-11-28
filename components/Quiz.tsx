@@ -107,7 +107,6 @@ export function Quiz({ questions, slug }: QuizProps) {
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentIndex, answered]);
 
   if (currentIndex >= questions.length) {
@@ -140,7 +139,7 @@ export function Quiz({ questions, slug }: QuizProps) {
       </div>
 
       {/* Question */}
-      <p className="text-sm font-semibold leading-relaxed text-[var(--color-text-primary)]">
+      <p className="text-sm leading-relaxed font-semibold text-[var(--color-text-primary)]">
         {q.question}
       </p>
 
@@ -166,7 +165,8 @@ export function Quiz({ questions, slug }: QuizProps) {
               stateClasses =
                 "border-[var(--color-fail)] bg-[var(--color-fail)]/10 text-[var(--color-fail)]";
             } else {
-              stateClasses = "border-[var(--color-border)] text-[var(--color-text-muted)] opacity-50";
+              stateClasses =
+                "border-[var(--color-border)] text-[var(--color-text-muted)] opacity-50";
             }
           }
 
@@ -179,7 +179,7 @@ export function Quiz({ questions, slug }: QuizProps) {
               disabled={answered}
               className={`flex items-start gap-3 rounded-md border px-4 py-3 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] disabled:cursor-default ${stateClasses}`}
             >
-              <span className="font-mono text-xs opacity-60 shrink-0 pt-0.5">{i + 1}</span>
+              <span className="shrink-0 pt-0.5 font-mono text-xs opacity-60">{i + 1}</span>
               <span>{option}</span>
             </button>
           );
@@ -192,7 +192,7 @@ export function Quiz({ questions, slug }: QuizProps) {
           id={explanationId}
           role="status"
           aria-live="polite"
-          className={`rounded-md border-l-2 pl-4 py-2 text-sm leading-relaxed ${
+          className={`rounded-md border-l-2 py-2 pl-4 text-sm leading-relaxed ${
             selectedIndex === q.correctIndex
               ? "border-[var(--color-pass)] text-[var(--color-pass)]"
               : "border-[var(--color-fail)] text-[var(--color-text-secondary)]"

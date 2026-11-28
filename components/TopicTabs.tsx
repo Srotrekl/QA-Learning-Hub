@@ -124,12 +124,10 @@ function ExplanationPanel({ topic }: { topic: Topic }) {
 
       {/* Why it matters box */}
       <div className="rounded-md border border-[var(--color-accent)]/30 bg-[var(--color-accent-dim)] p-4">
-        <p className="mb-1 font-mono text-[10px] font-semibold uppercase tracking-widest text-[var(--color-accent)]">
+        <p className="mb-1 font-mono text-[10px] font-semibold tracking-widest text-[var(--color-accent)] uppercase">
           {t.whyItMatters}
         </p>
-        <p className="text-sm leading-relaxed text-[var(--color-text-secondary)]">
-          {whyItMatters}
-        </p>
+        <p className="text-sm leading-relaxed text-[var(--color-text-secondary)]">{whyItMatters}</p>
       </div>
 
       {topic.relatedRepoUrl && (
@@ -149,9 +147,7 @@ function ExplanationPanel({ topic }: { topic: Topic }) {
 function CodePanel({ topic }: { topic: Topic }) {
   const t = useT();
   if (topic.codeExamples.length === 0) {
-    return (
-      <p className="text-sm text-[var(--color-text-muted)]">{t.code.noExamples}</p>
-    );
+    return <p className="text-sm text-[var(--color-text-muted)]">{t.code.noExamples}</p>;
   }
 
   return (
@@ -184,13 +180,11 @@ function CodePanel({ topic }: { topic: Topic }) {
 function TryPanel({ topic }: { topic: Topic }) {
   const t = useT();
   const runnableExamples = topic.codeExamples.filter(
-    (e) => e.runnable || e.language === "ts" || e.language === "python",
+    (e) => e.runnable || e.language === "ts" || e.language === "python"
   );
 
   if (runnableExamples.length === 0) {
-    return (
-      <p className="text-sm text-[var(--color-text-muted)]">{t.code.noRunnable}</p>
-    );
+    return <p className="text-sm text-[var(--color-text-muted)]">{t.code.noRunnable}</p>;
   }
 
   return (
@@ -208,7 +202,7 @@ function TryPanel({ topic }: { topic: Topic }) {
 function QuizPanel({ topic }: { topic: Topic }) {
   const t = useT();
   const lang = useTopicLang();
-  const questions = (lang === "cs" && topic.cs?.quiz) ? topic.cs.quiz : topic.quiz;
+  const questions = lang === "cs" && topic.cs?.quiz ? topic.cs.quiz : topic.quiz;
 
   if (questions.length === 0) {
     return <p className="text-sm text-[var(--color-text-muted)]">{t.quiz.noQuiz}</p>;
@@ -248,7 +242,7 @@ export function TopicTabs({ topic }: TopicTabsProps) {
       tabRefs.current[next]?.focus();
       setActiveTab(TABS[next].id);
     },
-    [TABS],
+    [TABS]
   );
 
   return (

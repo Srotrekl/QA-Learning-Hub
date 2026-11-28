@@ -1,5 +1,15 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { getAllSlugs } from "../../lib/topics";
+
+// Axe measures contrast, so the fade-in animations have to finish first
+async function waitForAnimations(page: Page) {
+  await page.waitForFunction(() =>
+    [...document.querySelectorAll<HTMLElement>('[style*="opacity"]')].every(
+      (element) => element.style.opacity === "1"
+    )
+  );
+}
 
 test.describe("QA Hub smoke", () => {
   test("homepage loads with hero and topic cards", async ({ page }) => {
@@ -15,19 +25,23 @@ test.describe("QA Hub smoke", () => {
 
   test("homepage has no critical a11y violations", async ({ page }) => {
     await page.goto("/");
-    const results = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa"])
-      .analyze();
+    await waitForAnimations(page);
+    const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
     expect(results.violations).toEqual([]);
   });
 
   test("navigates to Playwright topic and shows all 4 tabs", async ({ page }) => {
     await page.goto("/");
 
-    await page.getByRole("link", { name: /playwright/i }).first().click();
+    await page
+      .getByRole("link", { name: /playwright/i })
+      .first()
+      .click();
 
     await expect(page).toHaveURL(/\/topics\/playwright/);
-    await expect(page.getByRole("heading", { name: /Playwright E2E Testing/i }).first()).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /Playwright E2E Testing/i }).first()
+    ).toBeVisible();
 
     // All 4 tabs present
     await expect(page.getByRole("tab", { name: "Explanation" })).toBeVisible();
@@ -42,7 +56,7 @@ test.describe("QA Hub smoke", () => {
     // Explanation tab is active by default
     await expect(page.getByRole("tab", { name: "Explanation" })).toHaveAttribute(
       "aria-selected",
-      "true",
+      "true"
     );
     await expect(page.getByText(/Why it matters/i)).toBeVisible();
     await expect(page.getByText(/View related repo/i)).toBeVisible();
@@ -118,7 +132,7 @@ test.describe("QA Hub smoke", () => {
     await page.keyboard.press("ArrowRight");
     await expect(page.getByRole("tab", { name: "Try it" })).toHaveAttribute(
       "aria-selected",
-      "true",
+      "true"
     );
 
     // ArrowLeft goes back
@@ -128,28 +142,20 @@ test.describe("QA Hub smoke", () => {
 
   test("topic page has no critical a11y violations", async ({ page }) => {
     await page.goto("/topics/playwright");
-    const results = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa"])
-      .analyze();
+    await waitForAnimations(page);
+    const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
     expect(results.violations).toEqual([]);
   });
 });
 
-const ALL_TOPIC_SLUGS = [
-  "playwright",
-  "api-testing",
-  "pytest-basics",
-  "ci-cd",
-  "ai-llm-security",
-];
+const ALL_TOPIC_SLUGS = getAllSlugs();
 
 test.describe("A11y — all topic pages", () => {
   for (const slug of ALL_TOPIC_SLUGS) {
     test(`/topics/${slug} has no critical a11y violations`, async ({ page }) => {
       await page.goto(`/topics/${slug}`);
-      const results = await new AxeBuilder({ page })
-        .withTags(["wcag2a", "wcag2aa"])
-        .analyze();
+      await waitForAnimations(page);
+      const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
 
       if (results.violations.length > 0) {
         const summary = results.violations.map((v) => ({

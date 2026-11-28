@@ -19,12 +19,12 @@ I wanted one place to write down testing topics in my own words and check my und
 
 Dark mode is the default theme (GitHub-dark inspired); a light theme is also available via the toggle in the header.
 
-| Home | Topic — explanation |
-| --- | --- |
+| Home                                         | Topic — explanation                                               |
+| -------------------------------------------- | ----------------------------------------------------------------- |
 | ![Home page, dark mode](screenshot-home.png) | ![Topic explanation, dark mode](screenshot-topic-explanation.png) |
 
-| Topic — live code | Topic — quiz |
-| --- | --- |
+| Topic — live code                                           | Topic — quiz                                        |
+| ----------------------------------------------------------- | --------------------------------------------------- |
 | ![Topic code sandbox, dark mode](screenshot-topic-code.png) | ![Topic quiz, dark mode](screenshot-topic-quiz.png) |
 
 ## Topics covered
@@ -78,16 +78,16 @@ Open [http://localhost:3000](http://localhost:3000).
 
 Tracked here as a transparency log rather than hidden in closed issues:
 
-| # | Issue | Area | Status |
-| - | ----- | ---- | ------ |
-| 1 | `TOTAL_TOPICS` constant in `GlobalProgressBar.tsx` hardcoded to 5, but `content/topics/` had grown to 7 — completion % under-reported | Progress tracking | Fixed — now derived from `getAllSlugs().length` |
-| 2 | `Quiz.markCompleted` fired on reaching the last question regardless of `score` — a topic could be marked "done" on a failing attempt | Quiz | Fixed — requires ≥60% score to mark complete |
+| #   | Issue                                                                                                                                 | Area              | Status                                          |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------- | ----------------- | ----------------------------------------------- |
+| 1   | `TOTAL_TOPICS` constant in `GlobalProgressBar.tsx` hardcoded to 5, but `content/topics/` had grown to 7 — completion % under-reported | Progress tracking | Fixed — now derived from `getAllSlugs().length` |
+| 2   | `Quiz.markCompleted` fired on reaching the last question regardless of `score` — a topic could be marked "done" on a failing attempt  | Quiz              | Fixed — requires ≥60% score to mark complete    |
 
 ## What I learned
 
 - A hardcoded topic count drifted from the real content (5 instead of 7) and made progress wrong. Deriving the value from the content fixed it.
 - Completion rules need to be explicit. The quiz originally marked a topic as done even after a failing score.
-- Accessibility checks with axe-core can run inside Playwright tests next to the functional smoke tests.
+- Accessibility checks with axe-core can run inside Playwright tests, but they have to wait for animations to finish. Otherwise they report false contrast problems.
 
 ## How I built it
 
@@ -95,8 +95,8 @@ This is a self-study project built with AI assistance (Claude Code). I designed 
 
 ## What I'd improve next
 
-- Fix the failing lint step so that CI runs the tests again.
-- Generate the accessibility test list from the content, so every topic page is covered and not only a hardcoded subset.
+- Add end to end tests for the theme and language toggles.
+- Run the accessibility checks in the light theme as well.
 
 ## Author
 

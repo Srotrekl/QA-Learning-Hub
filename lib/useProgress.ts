@@ -39,10 +39,7 @@ export function useProgress() {
     });
   }, []);
 
-  const isCompleted = useCallback(
-    (slug: string) => completed.has(slug),
-    [completed],
-  );
+  const isCompleted = useCallback((slug: string) => completed.has(slug), [completed]);
 
   return { completed, markCompleted, isCompleted };
 }

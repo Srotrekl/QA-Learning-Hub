@@ -8,7 +8,7 @@ function renderQuiz(questions: QuizQuestion[], slug?: string) {
   return render(
     <ProgressProvider>
       <Quiz questions={questions} slug={slug} />
-    </ProgressProvider>,
+    </ProgressProvider>
   );
 }
 

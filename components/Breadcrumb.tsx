@@ -8,7 +8,7 @@ export function Breadcrumb({ slug }: { slug: string }) {
     <div className="mb-2 flex items-center gap-2">
       <a
         href="/"
-        className="font-mono text-xs text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] rounded-sm"
+        className="rounded-sm font-mono text-xs text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
       >
         {t.breadcrumb.topics}
       </a>

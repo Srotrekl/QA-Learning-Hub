@@ -185,7 +185,8 @@ Playwright je moderní framework pro end-to-end testování od Microsoftu. Podpo
           "Auto-wait v Playwright zvyšuje spolehlivost testů tím, že automaticky čeká, až prvek dosáhne akčního stavu — je viditelný, povolený a nedochází k animaci. Odpadají ruční volání sleep().",
       },
       {
-        question: "Který selektor Playwright doporučuje jako nejlepší z hlediska přístupnosti a odolnosti?",
+        question:
+          "Který selektor Playwright doporučuje jako nejlepší z hlediska přístupnosti a odolnosti?",
         options: [
           "CSS class selektor (.btn-primary)",
           "XPath (//div[@class='form'])",

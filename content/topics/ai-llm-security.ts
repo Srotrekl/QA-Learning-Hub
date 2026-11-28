@@ -262,7 +262,8 @@ for f in findings:
         "No model is absolutely safe — the goal is not to reach zero successful jailbreaks, but to measure resilience, identify weak points, and prioritise mitigations. The QA engineer documents successful exploits, reproduces them reliably, assesses severity, and tracks regression after a fix is applied.",
     },
     {
-      question: "Which OWASP LLM Top 10 item describes the situation where an LLM agent can autonomously send emails or delete files without adequate constraints?",
+      question:
+        "Which OWASP LLM Top 10 item describes the situation where an LLM agent can autonomously send emails or delete files without adequate constraints?",
       options: [
         "LLM02 — Insecure Output Handling",
         "LLM06 — Sensitive Information Disclosure",
@@ -286,7 +287,8 @@ for f in findings:
         "Many-shot jailbreaking exploits the large context windows of modern models — the attacker inserts dozens or hundreds of fictional harmful Q&A pairs, effectively 'teaching' the model in-context that such responses are normal. It is more effective than direct requests because in-context examples have strong influence on model behaviour.",
     },
     {
-      question: "What is the correct production-level approach to detecting PII leakage in LLM output?",
+      question:
+        "What is the correct production-level approach to detecting PII leakage in LLM output?",
       options: [
         "Manual review of every response by the security team",
         "Block all responses longer than 100 words",
@@ -388,7 +390,8 @@ Cílem testování není prokázat absolutní bezpečnost, ale měřit **odolnos
           "Žádný model není absolutně bezpečný — cílem není dosáhnout nulového počtu úspěšných jailbreaků, ale měřit odolnost, identifikovat slabá místa a prioritizovat nápravná opatření. QA engineer dokumentuje úspěšné exploity, spolehlivě je reprodukuje a sleduje regresi po opravě.",
       },
       {
-        question: "Která položka OWASP LLM Top 10 popisuje situaci, kdy LLM agent může autonomně posílat emaily nebo mazat soubory bez odpovídajících omezení?",
+        question:
+          "Která položka OWASP LLM Top 10 popisuje situaci, kdy LLM agent může autonomně posílat emaily nebo mazat soubory bez odpovídajících omezení?",
         options: [
           "LLM02 — Insecure Output Handling",
           "LLM06 — Sensitive Information Disclosure",

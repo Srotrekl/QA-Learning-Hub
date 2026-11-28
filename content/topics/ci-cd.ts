@@ -153,7 +153,8 @@ This is the core value of CI for QA: the test suite becomes a hard contract, not
 
   codeExamples: [
     {
-      label: "Complete QA workflow: pytest + Playwright, matrix, cache, artifacts (YAML, read-only)",
+      label:
+        "Complete QA workflow: pytest + Playwright, matrix, cache, artifacts (YAML, read-only)",
       language: "yaml",
       runnable: false,
       code: `# .github/workflows/qa.yml
@@ -285,10 +286,11 @@ jobs:
 
   quiz: [
     {
-      question: "You want a GitHub Actions workflow to run on every PR against main, AND every night at 02:00 UTC. Which trigger configuration is correct?",
+      question:
+        "You want a GitHub Actions workflow to run on every PR against main, AND every night at 02:00 UTC. Which trigger configuration is correct?",
       options: [
         "on: push: branches: [main]",
-        "on:\n  pull_request:\n    branches: [main]\n  schedule:\n    - cron: \"0 2 * * *\"",
+        'on:\n  pull_request:\n    branches: [main]\n  schedule:\n    - cron: "0 2 * * *"',
         "on: pull_request and schedule: nightly",
         "on: [pr, nightly]",
       ],
@@ -309,7 +311,8 @@ jobs:
         "By default (fail-fast: true), GitHub Actions cancels all remaining matrix jobs as soon as one fails. Setting fail-fast: false lets every combination run to completion — useful when you want to know which Python versions or OS combinations are broken, not just that at least one is.",
     },
     {
-      question: "When should you use 'if: always()' vs 'if: failure()' for uploading test artifacts?",
+      question:
+        "When should you use 'if: always()' vs 'if: failure()' for uploading test artifacts?",
       options: [
         "always() for screenshots (only useful on failure); failure() for full HTML reports (always needed)",
         "always() for full test reports (useful whether tests pass or fail); failure() for screenshots (only needed when something went wrong)",
@@ -321,7 +324,8 @@ jobs:
         "HTML test reports are valuable both on failure (to diagnose what broke) and on success (to track trends, share results). Screenshots from Playwright are only meaningful when a test fails — uploading them on every passing run wastes storage. Use always() for reports, failure() for failure-only evidence.",
     },
     {
-      question: "In a job sequence with 'needs: lint' on the test job and 'needs: test' on the build job — what happens if the lint job fails?",
+      question:
+        "In a job sequence with 'needs: lint' on the test job and 'needs: test' on the build job — what happens if the lint job fails?",
       options: [
         "The test job runs anyway; only the build job is skipped",
         "All downstream jobs (test and build) are skipped, and the workflow fails fast without running tests or build",
@@ -432,10 +436,11 @@ Neúspěšný CI job může zablokovat merge PR přes **branch protection rules*
       "QA engineer, který umí spustit testy pouze lokálně, je o polovinu méně efektivní než ten, kdo je napojí do CI. Když testy běží automaticky na každém PR, celý tým profituje. GitHub Actions je dnes nejrozšířenější CI platforma — znát ho je klíčová dovednost.",
     quiz: [
       {
-        question: "Chceš spustit workflow na každém PR na main a každou noc ve 02:00 UTC. Která konfigurace triggeru je správná?",
+        question:
+          "Chceš spustit workflow na každém PR na main a každou noc ve 02:00 UTC. Která konfigurace triggeru je správná?",
         options: [
           "on: push: branches: [main]",
-          "on:\n  pull_request:\n    branches: [main]\n  schedule:\n    - cron: \"0 2 * * *\"",
+          'on:\n  pull_request:\n    branches: [main]\n  schedule:\n    - cron: "0 2 * * *"',
           "on: pull_request and schedule: nightly",
           "on: [pr, nightly]",
         ],
@@ -468,7 +473,8 @@ Neúspěšný CI job může zablokovat merge PR přes **branch protection rules*
           "HTML test reporty jsou cenné při selhání (diagnostika) i při úspěchu (sledování trendů). Playwright screenshoty jsou smysluplné jen při selhání — upload při každém úspěšném běhu plýtvá místem. always() pro reporty, failure() pro důkazy selhání.",
       },
       {
-        question: "V pipeline s 'needs: lint' na test jobu a 'needs: test' na build jobu — co se stane při selhání lint jobu?",
+        question:
+          "V pipeline s 'needs: lint' na test jobu a 'needs: test' na build jobu — co se stane při selhání lint jobu?",
         options: [
           "Test job poběží; jen build job bude přeskočen",
           "Všechny navazující joby (test i build) budou přeskočeny a workflow selže bez spuštění testů nebo buildu",

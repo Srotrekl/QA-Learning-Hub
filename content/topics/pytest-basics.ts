@@ -126,8 +126,7 @@ def test_is_adult(age, expected):
   relatedRepoUrl: "https://github.com/Srotrekl/qa-automation-showcase",
 
   cs: {
-    summary:
-      "Základy pytestem: fixtures, parametrize, markery a struktura testovacích projektů.",
+    summary: "Základy pytestem: fixtures, parametrize, markery a struktura testovacích projektů.",
     explanation: `## Pytest Basics
 
 pytest je nejrozšířenější testovací framework pro Python. Nabízí automatické discovery testů, fixtures a výkonné pluginy.
