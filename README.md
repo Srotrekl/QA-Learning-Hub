@@ -11,6 +11,10 @@ A portfolio web app demonstrating QA automation skills through interactive topic
 
 **Built for recruiters and hiring managers** looking for QA Automation Engineers with hands-on Playwright, API testing, CI/CD, and AI/LLM security testing skills.
 
+## Why I built this
+
+I wanted one place to write down testing topics in my own words and check my understanding with quizzes. It also gave me a web application of my own to practise component and end to end testing on.
+
 ## Screenshots
 
 Dark mode is the default theme (GitHub-dark inspired); a light theme is also available via the toggle in the header.
@@ -37,7 +41,7 @@ Dark mode is the default theme (GitHub-dark inspired); a light theme is also ava
 
 ## Stack
 
-- **Next.js 15** (App Router, SSG) + TypeScript
+- **Next.js 16** (App Router, SSG) + TypeScript
 - **Tailwind CSS v4** + shadcn/ui
 - **Sandpack** - live JS/TS code runner in browser
 - **Pyodide** - live Python code runner in browser
@@ -79,7 +83,22 @@ Tracked here as a transparency log rather than hidden in closed issues:
 | 1 | `TOTAL_TOPICS` constant in `GlobalProgressBar.tsx` hardcoded to 5, but `content/topics/` had grown to 7 — completion % under-reported | Progress tracking | Fixed — now derived from `getAllSlugs().length` |
 | 2 | `Quiz.markCompleted` fired on reaching the last question regardless of `score` — a topic could be marked "done" on a failing attempt | Quiz | Fixed — requires ≥60% score to mark complete |
 
+## What I learned
+
+- A hardcoded topic count drifted from the real content (5 instead of 7) and made progress wrong. Deriving the value from the content fixed it.
+- Completion rules need to be explicit. The quiz originally marked a topic as done even after a failing score.
+- Accessibility checks with axe-core can run inside Playwright tests next to the functional smoke tests.
+
+## How I built it
+
+This is a self-study project built with AI assistance (Claude Code). I designed the test scenarios, gave the instructions, and reviewed and verified the results.
+
+## What I'd improve next
+
+- Fix the failing lint step so that CI runs the tests again.
+- Generate the accessibility test list from the content, so every topic page is covered and not only a hardcoded subset.
+
 ## Author
 
-Steve Rotrekl - QA Automation Engineer  
+Steve Rotrekl, QA Tester  
 [GitHub](https://github.com/Srotrekl) | [LinkedIn](https://linkedin.com/in/steve-rotrekl)
