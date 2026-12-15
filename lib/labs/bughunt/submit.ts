@@ -4,6 +4,7 @@ import {
   MAX_MESSAGE_LENGTH,
   MESSAGES,
   MIN_AMOUNT,
+  parseAmount,
   type TransferInput,
 } from "@/lib/labs/bughunt/rules";
 
@@ -36,18 +37,6 @@ export function formatKc(value: number): string {
   const [integer, decimals] = value.toFixed(2).split(".");
   const grouped = integer.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
   return `${grouped}${decimals === "00" ? "" : `,${decimals}`} Kč`;
-}
-
-function parseAmount(raw: string): {
-  kind: "empty" | "not-number" | "decimals" | "ok";
-  value: number;
-} {
-  const text = raw.trim();
-  if (text === "") return { kind: "empty", value: 0 };
-  if (!/^-?\d+([.,]\d+)?$/.test(text)) return { kind: "not-number", value: 0 };
-  const decimals = text.split(/[.,]/)[1];
-  if (decimals && decimals.length > 2) return { kind: "decimals", value: 0 };
-  return { kind: "ok", value: Number(text.replace(",", ".")) };
 }
 
 export function submitTransfer(

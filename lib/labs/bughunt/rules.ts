@@ -43,3 +43,38 @@ export const SPEC_RULES: { field: string; rule: string }[] = [
 ];
 
 export type TransferInput = { account: string; amount: string; message: string };
+
+export type ParsedAmount = {
+  kind: "empty" | "not-number" | "decimals" | "ok";
+  /** Numeric value (0 unless kind is "ok"). */
+  value: number;
+  /** The same value in hellers (1/100 Kč) as an integer; the smallest unit of the amount. */
+  cents: number;
+};
+
+/**
+ * Reads the amount field exactly as the form specification describes it: a number with at most
+ * 2 decimal places (comma or dot), no spaces inside. Shared by the Bug Hunt form and by the
+ * Test Design lab, so both always apply the same rule.
+ */
+export function parseAmount(raw: string): ParsedAmount {
+  const text = raw.trim();
+  if (text === "") return { kind: "empty", value: 0, cents: 0 };
+  if (!/^-?\d+([.,]\d+)?$/.test(text)) return { kind: "not-number", value: 0, cents: 0 };
+  const [integer, decimals = ""] = text.replace("-", "").split(/[.,]/);
+  if (decimals.length > 2) return { kind: "decimals", value: 0, cents: 0 };
+  const sign = text.startsWith("-") ? -1 : 1;
+  const cents = sign * (Number(integer) * 100 + Number(decimals.padEnd(2, "0")));
+  return { kind: "ok", value: Number(text.replace(",", ".")), cents };
+}
+
+export type AmountKind = "empty" | "not-number" | "decimals" | "too-small" | "too-large" | "valid";
+
+/** The specified verdict for an amount (balance is a separate rule and not part of this). */
+export function checkAmount(raw: string): { kind: AmountKind; cents: number } {
+  const parsed = parseAmount(raw);
+  if (parsed.kind !== "ok") return { kind: parsed.kind, cents: parsed.cents };
+  if (parsed.cents < MIN_AMOUNT * 100) return { kind: "too-small", cents: parsed.cents };
+  if (parsed.cents > MAX_AMOUNT * 100) return { kind: "too-large", cents: parsed.cents };
+  return { kind: "valid", cents: parsed.cents };
+}
