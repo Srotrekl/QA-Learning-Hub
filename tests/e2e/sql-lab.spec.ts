@@ -180,7 +180,7 @@ test.describe("SQL Lab: journey (desktop)", () => {
     await page.goto("/");
     await expect(page.getByRole("link", { name: /SQL Lab/ })).toBeVisible();
     await page.getByRole("navigation").getByRole("link", { name: "Labs" }).click();
-    await expect(page).toHaveURL(/\/labs\/sql$/);
+    await expect(page).toHaveURL(/\/labs$/);
   });
 
   test("has no WCAG A/AA violations (idle, with feedback and with schema open)", async ({
