@@ -1,0 +1,79 @@
+[
+  {
+    "id": "BUG-01",
+    "area": "amount",
+    "behavior": "rejected-valid",
+    "neutral": "Chování pole Částka u hodnoty na horní hranici limitu",
+    "explanation": "Horní limit se porovnával jako „větší nebo rovno“ místo „větší než“. Částka přesně 100 000 Kč je podle zadání platná (obě hranice jsou včetně), ale formulář ji odmítl. Je to klasická chyba o jedničku na hranici, kterou najdeš technikou analýzy hraničních hodnot (99 999,99 / 100 000 / 100 000,01).",
+    "correctSeverity": "major",
+    "correctPriority": "medium",
+    "severityWhy": "Major: porušuje se obchodní pravidlo (limit je včetně) a klient nemůže využít plný limit. Nejde o peníze ani data, takže ne Critical, ale obejít to jde jen nižší částkou.",
+    "priorityWhy": "Medium: zasahuje jen převody přesně na limitu, takže se opraví v běžném sprintu, ne hned."
+  },
+  {
+    "id": "BUG-02",
+    "area": "message",
+    "behavior": "rejected-valid",
+    "neutral": "Chování pole Zpráva pro příjemce u zprávy na hranici délky",
+    "explanation": "Zpráva s přesně 35 znaky byla odmítnuta, protože se limit kontroloval jako „>= 35“. Podle zadání je 35 znaků ještě platných. Jde o druhou hraniční chybu (34 projde, 35 ne, 36 ne).",
+    "correctSeverity": "minor",
+    "correctPriority": "medium",
+    "severityWhy": "Minor: funkce jde obejít zkrácením zprávy o jeden znak a nic se neděje s penězi ani daty.",
+    "priorityWhy": "Medium: chyba je zřejmá a otravná, ale má jednoduché obejití, takže nespěchá."
+  },
+  {
+    "id": "BUG-03",
+    "area": "amount",
+    "behavior": "wrong-message",
+    "neutral": "Hláška u pole Částka při hodnotě menší než minimum",
+    "explanation": "Pro částky od 0 do 0,99 se zobrazila hláška „Částka musí být číslo“, ačkoli zadání je číslo a hláška má říkat „Minimální částka je 1 Kč“. Formulář odmítl správně, ale uživatele pošle špatným směrem.",
+    "correctSeverity": "minor",
+    "correctPriority": "medium",
+    "severityWhy": "Minor: převod se správně neprovede, chybí jen správné vysvětlení. Funkce samotná funguje.",
+    "priorityWhy": "Medium: zmate uživatele a zvýší zátěž podpory, ale nikomu neublíží."
+  },
+  {
+    "id": "BUG-04",
+    "area": "account",
+    "behavior": "accepted-invalid",
+    "neutral": "Chování pole Účet příjemce u čísla s neznámým kódem banky",
+    "explanation": "Kód banky se nekontroloval proti seznamu 0100, 0300, 0800, 2010, 5500. Účet s kódem, který neexistuje (například 9999), byl přijat a převod proběhl. Peníze by šly na neplatného příjemce.",
+    "correctSeverity": "major",
+    "correctPriority": "high",
+    "severityWhy": "Major: nevalidní vstup projde do platby a peníze by mohly jít nikam. Není Critical, protože reálný systém by platbu odmítl později, ale validace selhala.",
+    "priorityWhy": "High: je to jednoduché na opravu a týká se peněz, proto má přednost."
+  },
+  {
+    "id": "BUG-05",
+    "area": "balance",
+    "behavior": "wrong-state",
+    "neutral": "Zůstatek na účtu po úspěšném převodu",
+    "explanation": "Po úspěšném převodu se zůstatek snížil o dvojnásobek částky. Zadání říká, že se snižuje právě o částku. Chybu vidíš jen porovnáním zůstatku před a po převodu.",
+    "correctSeverity": "critical",
+    "correctPriority": "high",
+    "severityWhy": "Critical: chyba se týká peněz klienta a nedá se obejít. Každý převod zkresluje zůstatek.",
+    "priorityWhy": "High: špatný zůstatek poškozuje důvěru a je nutné ho opravit okamžitě."
+  },
+  {
+    "id": "BUG-06",
+    "area": "submit",
+    "behavior": "wrong-display",
+    "neutral": "Řádek se zprávou v potvrzení převodu",
+    "explanation": "Když zpráva zůstala prázdná, potvrzení ukázalo slovo „undefined“. Podle zadání se prázdná zpráva zobrazí jako „—“. Typická chyba nezpracování prázdné hodnoty.",
+    "correctSeverity": "minor",
+    "correctPriority": "low",
+    "severityWhy": "Minor: převod proběhne správně, zobrazení je špatně, ale zavádějící a vypadá nedůvěryhodně.",
+    "priorityWhy": "Low: neovlivní peníze ani rozhodnutí klienta, opraví se, až bude čas."
+  },
+  {
+    "id": "BUG-07",
+    "area": "submit",
+    "behavior": "wrong-display",
+    "neutral": "Zobrazení částky v potvrzení převodu",
+    "explanation": "V potvrzení byla částka bez oddělovače tisíců a bez mezery před Kč (například „50000Kč“). Zadání požaduje tvar „50 000 Kč“. Je to kosmetická chyba, ale u velkých částek se čte hůř.",
+    "correctSeverity": "trivial",
+    "correctPriority": "low",
+    "severityWhy": "Trivial: jen vzhled textu, hodnota je správná a srozumitelná.",
+    "priorityWhy": "Low: nemá vliv na funkci, může počkat."
+  }
+]
