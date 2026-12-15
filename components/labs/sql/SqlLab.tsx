@@ -252,8 +252,8 @@ export function SqlLab() {
         </div>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[17rem_minmax(0,1fr)]">
-        <aside className="flex flex-col gap-3" aria-label="Cvičení a schéma">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[17rem_minmax(0,1fr)]">
+        <aside className="flex min-w-0 flex-col gap-3" aria-label="Cvičení a schéma">
           <Panel title="Cvičení" alwaysOpenOnDesktop open={listOpen} onToggle={setListOpen}>
             <ExerciseList
               exercises={EXERCISES}

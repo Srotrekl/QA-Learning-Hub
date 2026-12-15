@@ -235,6 +235,11 @@ test.describe("SQL Lab: mobile (375x667)", () => {
     await page.getByRole("button", { name: /^Cvičení/ }).click();
     await page.getByRole("button", { name: /Schéma databáze/ }).click();
     await expect(page.getByTestId("schema-panel").locator("tbody tr").first()).toBeVisible();
+    // an open schema panel with wide preview tables must not widen the page
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
     expect(await scan()).toEqual([]);
     await typeAndRun(page, "SELECT * FROM transactions");
     await expect(page.getByTestId("sql-table")).toBeVisible();
