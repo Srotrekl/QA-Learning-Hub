@@ -6,17 +6,17 @@ import { useProgressContext } from "@/lib/ProgressContext";
 
 const categoryColors: Record<Topic["category"], string> = {
   automation: "text-[var(--color-accent)] border-[var(--color-accent)]",
-  api: "text-blue-400 border-blue-400",
-  performance: "text-orange-400 border-orange-400",
-  "ai-testing": "text-purple-400 border-purple-400",
-  "ci-cd": "text-yellow-400 border-yellow-400",
+  api: "text-blue-400 border-blue-400 light:text-blue-700 light:border-blue-700",
+  performance: "text-orange-400 border-orange-400 light:text-orange-700 light:border-orange-700",
+  "ai-testing": "text-purple-400 border-purple-400 light:text-purple-700 light:border-purple-700",
+  "ci-cd": "text-yellow-400 border-yellow-400 light:text-yellow-800 light:border-yellow-800",
   fundamentals: "text-[var(--color-text-secondary)] border-[var(--color-border)]",
 };
 
 const difficultyBadge: Record<Topic["difficulty"], string> = {
-  junior: "border-emerald-500/40 bg-emerald-500/10 text-emerald-400",
-  medior: "border-yellow-500/40 bg-yellow-500/10 text-yellow-400",
-  senior: "border-purple-500/40 bg-purple-500/10 text-purple-400",
+  junior: "border-emerald-500/40 bg-emerald-500/10 text-emerald-400 light:text-emerald-700",
+  medior: "border-yellow-500/40 bg-yellow-500/10 text-yellow-400 light:text-yellow-800",
+  senior: "border-purple-500/40 bg-purple-500/10 text-purple-400 light:text-purple-700",
 };
 
 const categoryIcons: Record<Topic["category"], string> = {
@@ -48,14 +48,17 @@ export function TopicCard({ topic }: TopicCardProps) {
     >
       <div className="flex items-start gap-3">
         <span
-          className={`mt-0.5 font-mono text-lg ${categoryColors[topic.category].split(" ")[0]}`}
+          className={`mt-0.5 font-mono text-lg ${categoryColors[topic.category]
+            .split(" ")
+            .filter((name) => name.includes("text-"))
+            .join(" ")}`}
           aria-hidden="true"
         >
           {categoryIcons[topic.category]}
         </span>
         <div className="min-w-0 flex-1">
           {isAiTopic && (
-            <span className="mb-1.5 inline-block rounded-sm border border-purple-500/40 bg-purple-500/10 px-1.5 py-0.5 font-mono text-[10px] text-purple-400">
+            <span className="light:text-purple-700 mb-1.5 inline-block rounded-sm border border-purple-500/40 bg-purple-500/10 px-1.5 py-0.5 font-mono text-[10px] text-purple-400">
               ★ WHAT SETS ME APART
             </span>
           )}

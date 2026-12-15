@@ -324,7 +324,7 @@ export function SqlLab() {
                     onClick={onRun}
                     disabled={running || engine !== "ready"}
                     aria-keyshortcuts="Control+Enter"
-                    className="rounded-md bg-[var(--color-accent)] px-4 py-2 font-mono text-sm font-semibold text-[var(--color-bg-base)] hover:bg-[var(--color-accent-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] disabled:opacity-60"
+                    className="rounded-md bg-[var(--color-accent)] px-4 py-2 font-mono text-sm font-semibold text-[var(--color-on-accent)] hover:bg-[var(--color-accent-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] disabled:opacity-60"
                   >
                     {engine === "loading" ? "Načítám engine…" : running ? "Běží…" : "▶ Spustit"}
                   </button>
