@@ -4,7 +4,7 @@ import { SqlLab } from "@/components/labs/sql/SqlLab";
 export const metadata: Metadata = {
   title: "SQL Lab",
   description:
-    "Procvičování SQL na smyšlených bankovních datech. Dotazy běží v prohlížeči, bez serveru.",
+    "14 cvičení SQL na smyšlených bankovních datech. Dotazy běží v prohlížeči, bez serveru.",
 };
 
 export default function SqlLabPage() {
