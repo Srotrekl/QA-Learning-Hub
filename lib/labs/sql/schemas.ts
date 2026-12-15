@@ -1,4 +1,5 @@
 import { z } from "zod";
+import "@/lib/zod-config";
 
 // Exercise content is data (content/labs/sql/*.json) validated here at load time.
 // NOTE: the content ships to the browser, so reference queries are NOT secret. This is a
