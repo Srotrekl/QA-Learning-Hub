@@ -1,4 +1,4 @@
-# Threat Model (v0.2 — Phase 1b: SQL Lab runtime)
+# Threat Model (v0.3 — Phase 1b: SQL Lab runtime and UI)
 
 Simple STRIDE-based model. Updated after every implementation phase.
 Scope of this version: the current application (static Next.js site, 7 learning topics) plus the Phase 1a security baseline. Later modules (SQL Lab, Bug Hunt, ...) are not modelled yet.
@@ -123,3 +123,12 @@ The SQL Lab runs user-typed SQL in the visitor's own browser: SQLite compiled to
 ### CSP finding from this phase
 
 Zod 4 compiles parsers with `new Function`, which a CSP without `'unsafe-eval'` reports and would block once enforced. It surfaced as 5 report-only violations in the browser test. Fixed by setting Zod to `jitless` globally (`lib/zod-config.ts`); the browser test now asserts that /labs/sql raises no CSP violation. The Worker script and the WASM file load under the current policy (`'self'`, `'wasm-unsafe-eval'`).
+
+### UI layer (Phase 1b, full SQL Lab)
+
+- **Editor:** CodeMirror 6 (MIT, pinned, lazy-loaded only on /labs/sql, desktop only; mobile uses a plain textarea). It is a text input: user SQL is never rendered as HTML and never evaluated as JavaScript. Tab is not bound, so keyboard users are not trapped. It injects inline styles, allowed by the current report-only CSP (backlog: nonce when CSP is enforced).
+- **Rendering:** all cells, messages and exercise text are rendered by React as text; no `dangerouslySetInnerHTML`. Result and preview tables only receive data that already passed the Worker response schema (row/cell caps).
+- **Progress:** `qa-hub:sql-lab` is untrusted input (T4 applies): Zod schema, unknown ids dropped, hint counts bounded 0–3, fail closed to empty progress. Unit-tested with corrupted and malicious values; a browser test injects an `<img onerror>` id and expects empty progress.
+- **Schema preview:** the 3-row previews run `SELECT * FROM <table> LIMIT 3`; table names come from our own `schema.json`, never from user input, and the query goes through the same validator and Worker.
+- **Reference answers** ship in the bundle and are shown only after solving or after the 3rd hint (a UX gate, not a security control, see T16).
+- **Dependency:** new `@codemirror/lang-sql` 6.10.0; the other CodeMirror packages were already present via Sandpack and are now pinned explicitly with the same versions (no duplicates). `npm audit`: 0 findings.

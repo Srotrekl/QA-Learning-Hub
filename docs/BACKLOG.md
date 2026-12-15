@@ -28,6 +28,9 @@ Scope as described in the original prompt. Not scheduled.
 - Subqueries (scalar, IN / NOT IN, EXISTS) as a follow-up exercise set. Deliberately left out of the first 14 exercises so that no exercise needs a concept taught later. The grader already accepts a NOT IN / NOT EXISTS solution for exercises 13 and 14, because it compares results, not query text. _Value: completes the learning outcomes list; effort: 4–6 h for 3–4 exercises plus tests._
 - More exercises on NULL handling, CASE and date functions. _Effort: 4–6 h._
 
+- SQL Lab UI is Czech only; the EN toggle does not translate it. _Effort: 2–3 h._
+- CodeMirror injects inline styles. Fine under the current report-only CSP (`style-src 'unsafe-inline'`); once CSP is enforced with nonces, the editor needs `EditorView.cspNonce`. _Effort: 0.5 h._
+
 ## Security / supply chain
 
 - Enforce CSP (move from Report-Only) after verifying Sandpack in a real browser. _Effort: 2–4 h._
@@ -39,6 +42,9 @@ Scope as described in the original prompt. Not scheduled.
 - Branch protection for `main` (to be set by the repository owner): require the CI, CodeQL and gitleaks checks, require pull requests, block force pushes and deletions.
 
 ## Quality / existing issues found during the audit
+
+- **Bug: light theme.** With `data-theme="light"`, `globals.css` switches only `body`; surfaces (cards, panels, editor) stay dark. Pre-existing, not introduced by Phase 1b. Fix in a separate PR `fix/light-theme` after the Phase 1b merge. _Effort: 2–4 h incl. a11y checks in light theme._
+- **Task: `.gitattributes`.** Many tracked files show as modified only because of CRLF/LF differences. Add `* text=auto eol=lf` and renormalize in its own commit. Not part of Phase 1b. _Effort: 0.5 h._
 
 - Unused import `SandpackPreview` in `components/CodeRunner.tsx` (found in an older lint run; current `main` lints clean).
 - Sandpack "Try it" panels showed no console output and loaded no iframe in headless Chromium. Needs a manual check in a real browser to confirm the examples actually execute. _Effort: 1–2 h._
