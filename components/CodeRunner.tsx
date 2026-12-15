@@ -115,7 +115,11 @@ tests/test_example.py::test_delete_booking PASSED   [100%]
             {copied ? "✓ copied" : "copy"}
           </button>
         </div>
-        <pre className="overflow-x-auto p-4 text-sm leading-relaxed text-[var(--color-text-primary)]">
+        <pre
+          tabIndex={0}
+          aria-label={`Code: ${example.label}`}
+          className="overflow-x-auto p-4 text-sm leading-relaxed text-[var(--color-text-primary)]"
+        >
           <code>{example.code}</code>
         </pre>
       </div>
@@ -124,7 +128,11 @@ tests/test_example.py::test_delete_booking PASSED   [100%]
         <p className="mb-2 font-mono text-[10px] text-[var(--color-text-muted)]">
           $ simulated output
         </p>
-        <pre className="overflow-x-auto font-mono text-xs leading-relaxed text-[var(--color-pass)]">
+        <pre
+          tabIndex={0}
+          aria-label="Simulated output"
+          className="overflow-x-auto font-mono text-xs leading-relaxed text-[var(--color-pass)]"
+        >
           {output}
         </pre>
       </div>
@@ -229,7 +237,11 @@ sys.stdout = _buf
             powered by Pyodide
           </span>
         </div>
-        <pre className="overflow-x-auto p-4 text-sm leading-relaxed text-[var(--color-text-primary)]">
+        <pre
+          tabIndex={0}
+          aria-label={`Code: ${example.label}`}
+          className="overflow-x-auto p-4 text-sm leading-relaxed text-[var(--color-text-primary)]"
+        >
           <code>{example.code}</code>
         </pre>
       </div>
@@ -259,6 +271,8 @@ sys.stdout = _buf
         >
           <p className="mb-2 font-mono text-[10px] text-[var(--color-text-muted)]">output</p>
           <pre
+            tabIndex={0}
+            aria-label="Output"
             className={`overflow-x-auto font-mono text-xs leading-relaxed ${
               status === "error" ? "text-[var(--color-fail)]" : "text-[var(--color-pass)]"
             }`}

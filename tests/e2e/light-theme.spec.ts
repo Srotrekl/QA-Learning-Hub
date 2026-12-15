@@ -39,12 +39,14 @@ async function openLight(page: Page, route: string) {
   await settle(page);
 }
 
-// Code blocks (.force-dark) are dark in both themes, so they are not part of the light-theme
-// check. Known issue there, present in the dark theme too (docs/BACKLOG.md): Sandpack comment
-// color #6e7681 on #161b22 has 3.76:1.
+// Only known exception (docs/BACKLOG.md): Sandpack comment color #6e7681 on #161b22 has 3.76:1,
+// in both themes. Everything else, including the dark code blocks, is checked.
 async function violations(page: Page) {
   return (
-    await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).exclude(".force-dark").analyze()
+    await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa"])
+      .exclude(".sp-syntax-comment")
+      .analyze()
   ).violations;
 }
 
@@ -68,12 +70,7 @@ for (const viewport of VIEWPORTS) {
         const tabId = await tab.getAttribute("id");
         await expect(page.locator(`[role="tabpanel"][aria-labelledby="${tabId}"]`)).toBeVisible();
         await settle(page);
-        // Two known issues that exist in the dark theme too and are not about colors
-        // (docs/BACKLOG.md): aria-controls pointing to an unmounted panel, and the scrollable
-        // <pre> in the Code tab not being keyboard focusable. Only color rules decide here.
-        const known = ["aria-valid-attr-value", "scrollable-region-focusable"];
-        const found = (await violations(page)).filter((v) => !known.includes(v.id));
-        expect(found, name).toEqual([]);
+        expect(await violations(page), name).toEqual([]);
       }
     });
 
