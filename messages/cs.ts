@@ -16,6 +16,10 @@ export const cs: Messages = {
     bugDescription:
       "Najdi záměrné chyby ve formuláři bankovního převodu a napiš bug report. Hodnocení podle pevných pravidel, bez AI.",
     bugMeta: "Bug reporting · prakticky",
+    testTitle: "Test Design",
+    testDescription:
+      "5 cvičení na třídy ekvivalence, hraniční hodnoty, rozhodovací tabulku a stavové přechody. Vyhodnocuje se pokrytí tvých případů.",
+    testMeta: "Návrh testů · prakticky",
   },
   hero: {
     badge: "✓ hledám práci",

@@ -22,9 +22,15 @@ export function LabCards() {
       title: t.labs.bugTitle,
       text: t.labs.bugDescription,
     },
+    {
+      href: "/labs/test-design",
+      meta: t.labs.testMeta,
+      title: t.labs.testTitle,
+      text: t.labs.testDescription,
+    },
   ];
   return (
-    <div className="grid gap-6 sm:grid-cols-2">
+    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {labs.map((lab) => (
         <Link key={lab.href} href={lab.href} className={cardClass}>
           <span className="font-mono text-xs text-[var(--color-accent)]">{lab.meta}</span>
