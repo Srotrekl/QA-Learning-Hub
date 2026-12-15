@@ -47,8 +47,7 @@ Scope as described in the original prompt. Not scheduled.
 
 ## Quality / existing issues found during the audit
 
-- **A11y: topic tabs (found while testing the light theme, present in both themes).** (1) `aria-controls="panel-…"` on each tab points to a panel that is not mounted while another tab is active (axe `aria-valid-attr-value`). (2) The scrollable `<pre>` in the Code tab is not keyboard focusable (axe `scrollable-region-focusable`; the fix is `tabIndex={0}` plus an accessible name, as already done in the SQL Lab). The existing a11y tests never open a non-default tab. _Effort: 1–2 h incl. tests for every tab._
-- **A11y: Sandpack comment color.** The `comment` color `#6e7681` of the Sandpack theme in `components/CodeRunner.tsx` has 3.76:1 on its `#161b22` background (AA needs 4.5:1). Same in both themes, so it was not touched by the light-theme fix (it would change the dark theme). A lighter comment color, e.g. `#8b949e`, passes. _Effort: 0.5 h._
+- **A11y: Sandpack comment color.** The `comment` color `#6e7681` of the Sandpack theme in `components/CodeRunner.tsx` has 3.76:1 on its `#161b22` background (AA needs 4.5:1). Same in both themes, so it was not touched by the light-theme fix (it would change the dark theme). It is the only exception left in the axe tests (`.exclude(".sp-syntax-comment")`). A lighter comment color, e.g. `#8b949e`, passes. _Effort: 0.5 h._
 - **Task: `.gitattributes`.** Many tracked files show as modified only because of CRLF/LF differences. Add `* text=auto eol=lf` and renormalize in its own commit. Not part of Phase 1b. _Effort: 0.5 h._
 
 - Unused import `SandpackPreview` in `components/CodeRunner.tsx` (found in an older lint run; current `main` lints clean).
