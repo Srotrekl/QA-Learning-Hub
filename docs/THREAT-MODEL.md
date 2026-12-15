@@ -1,4 +1,4 @@
-# Threat Model (v0.4 — Phase 2: Bug Hunt)
+# Threat Model (v0.5 — Phase 3: Test Design)
 
 Simple STRIDE-based model. Updated after every implementation phase.
 Scope of this version: the current application (static Next.js site, 7 learning topics) plus the Phase 1a security baseline. Later modules (SQL Lab, Bug Hunt, ...) are not modelled yet.
@@ -158,3 +158,28 @@ The Bug Hunt is a fully client-side exercise: a form with deliberate bugs, a bug
 | T20 | D      | Expensive input (regex or text processing)                             | Linear regexes, field length caps, no network                                                                                                                   | Low                                                                                                       |
 | T21 | I      | Reading the bug list from the bundle                                   | Not mitigated by design (T16)                                                                                                                                   | Accepted, stated in the UI                                                                                |
 | T22 | S      | Gaming the rubric with keyword stuffing or by copying the explanations | The rubric checks structure and completeness only; the UI says it does not judge factual quality; the match requires the learner's own input to trigger the bug | A determined user can obtain a high score without real understanding. Progress is self-reported (T4)      |
+
+## 11. Test Design (Phase 3)
+
+### Entry points and assets
+
+- Entry points: the learner's test cases (free text up to 40 characters, checkbox and select values) and the stored cases in `localStorage` (`qa-hub:test-design`).
+- Assets: integrity of the page (XSS), the visitor's browser storage, the consistency of the amount rule with the Bug Hunt form.
+
+### Controls
+
+1. **Text is data:** a case is a small object validated by a strict Zod schema (`lib/labs/testdesign/schemas.ts`): input length 40, fixed enums for expectations and states, max 40 cases per exercise. The reference logic (age classes, discount table, state transitions) is a set of pure functions; user text is only compared and counted, never executed. No `eval`, no `new Function`, no raw HTML.
+2. **Rendered as text:** inputs are shown by React as text; a browser test enters an `<img onerror>` payload, evaluates, reloads and asserts that no `<img>` exists and no dialog opens.
+3. **Stored data is untrusted:** `parseTestDesign` fails closed. Wrong version or shape, unknown exercise or state, extra keys, duplicate exercises, a case whose kind does not belong to the exercise, over-long input, too many cases and payloads over 60 KB all give empty progress. Covered by unit tests and four browser tests with corrupted storage.
+4. **No drift between rules:** the amount rule (`parseAmount`, `checkAmount`) lives once in `lib/labs/bughunt/rules.ts`; Bug Hunt and Test Design both use it, and a parity test runs a table of inputs through the form without bugs and through the shared rule. The link to BUG-01 runs the learner's amounts through the real form logic and writes nothing to the Bug Hunt progress.
+5. **No hidden answer key:** exercise texts and the recommended sets are bundled with the page (like T16, T21). The evaluation computes coverage from the cases (classification functions), it does not compare with a stored table.
+
+### Threats
+
+| #   | STRIDE | Threat                                                       | Mitigation                                                                         | Residual risk                                                                                   |
+| --- | ------ | ------------------------------------------------------------ | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| T23 | T, E   | Stored XSS through case text that is saved and shown again   | React text rendering, no raw HTML, 40 character limit, browser test with a payload | Future code that adds raw HTML rendering would break this; the lint/grep audit and test flag it |
+| T24 | D, T   | Storage exhaustion or poisoned `localStorage`                | 40 cases per exercise, 60 KB cap, strict Zod, fail closed                          | A user can fill their own storage up to the cap                                                 |
+| T25 | T      | The amount rule in Test Design drifts from the Bug Hunt form | One shared function and a parity test                                              | A new rule added only in the form code would not be covered until the parity table is extended  |
+| T26 | I      | Reading the recommended sets from the bundle                 | Not mitigated by design (T16, T21)                                                 | Accepted: a learning tool, not an exam. Progress is self-reported (T4)                          |
+| T27 | D      | Expensive input                                              | Linear regexes, 40 character limit, 40 cases, no network                           | Low                                                                                             |
