@@ -238,7 +238,7 @@ sys.stdout = _buf
         <button
           onClick={loadAndRun}
           disabled={status === "loading" || status === "running"}
-          className="rounded-md bg-[var(--color-accent)] px-4 py-2 font-mono text-sm font-semibold text-[#0d1117] transition-colors hover:bg-[var(--color-accent-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] disabled:opacity-50"
+          className="rounded-md bg-[var(--color-accent)] px-4 py-2 font-mono text-sm font-semibold text-[var(--color-on-accent)] transition-colors hover:bg-[var(--color-accent-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] disabled:opacity-50"
         >
           {status === "loading" ? "Loading Python…" : status === "running" ? "Running…" : "▶ Run"}
         </button>
@@ -273,6 +273,16 @@ sys.stdout = _buf
 
 // ─── Public export ─────────────────────────────────────────────────────────────
 export function CodeRunner({ example }: { example: CodeExample }) {
+  // "force-dark" keeps code/terminal blocks dark in the light theme (see globals.css);
+  // "contents" means the wrapper adds no box and does not change the layout.
+  return (
+    <div className="force-dark contents">
+      <RunnerByLanguage example={example} />
+    </div>
+  );
+}
+
+function RunnerByLanguage({ example }: { example: CodeExample }) {
   if (example.language === "ts") {
     return <SandpackRunner example={example} />;
   }

@@ -2,6 +2,10 @@
 
 Ideas deliberately kept out of the current phase. Each item has value and a rough effort estimate. Estimates are planning guesses, not commitments.
 
+## Theme
+
+- **Theme flash and default mode.** The page is always rendered dark and `ThemeToggle` applies the stored theme only after hydration, so light-theme users see a dark flash on load. Also: when the user has chosen nothing, the default should follow `prefers-color-scheme`. The usual fix is a tiny inline script in `<head>` that sets `data-theme` before first paint. With the current CSP that needs either `'unsafe-inline'` (already allowed in report-only mode) or, once CSP is enforced without it, a script hash or a nonce (nonces need dynamic rendering). _Effort: 1–2 h, plus CSP work if enforced._
+
 ## Optional modules
 
 ### AI Tutor (formerly Phase 4) — optional, not planned
@@ -43,13 +47,13 @@ Scope as described in the original prompt. Not scheduled.
 
 ## Quality / existing issues found during the audit
 
-- **Bug: light theme.** With `data-theme="light"`, `globals.css` switches only `body`; surfaces (cards, panels, editor) stay dark. Pre-existing, not introduced by Phase 1b. Fix in a separate PR `fix/light-theme` after the Phase 1b merge. _Effort: 2–4 h incl. a11y checks in light theme._
+- **A11y: topic tabs (found while testing the light theme, present in both themes).** (1) `aria-controls="panel-…"` on each tab points to a panel that is not mounted while another tab is active (axe `aria-valid-attr-value`). (2) The scrollable `<pre>` in the Code tab is not keyboard focusable (axe `scrollable-region-focusable`; the fix is `tabIndex={0}` plus an accessible name, as already done in the SQL Lab). The existing a11y tests never open a non-default tab. _Effort: 1–2 h incl. tests for every tab._
+- **A11y: Sandpack comment color.** The `comment` color `#6e7681` of the Sandpack theme in `components/CodeRunner.tsx` has 3.76:1 on its `#161b22` background (AA needs 4.5:1). Same in both themes, so it was not touched by the light-theme fix (it would change the dark theme). A lighter comment color, e.g. `#8b949e`, passes. _Effort: 0.5 h._
 - **Task: `.gitattributes`.** Many tracked files show as modified only because of CRLF/LF differences. Add `* text=auto eol=lf` and renormalize in its own commit. Not part of Phase 1b. _Effort: 0.5 h._
 
 - Unused import `SandpackPreview` in `components/CodeRunner.tsx` (found in an older lint run; current `main` lints clean).
 - Sandpack "Try it" panels showed no console output and loaded no iframe in headless Chromium. Needs a manual check in a real browser to confirm the examples actually execute. _Effort: 1–2 h._
 - README says shadcn/ui is used but no shadcn dependency exists in `package.json`. Claim removed from README and CLAUDE.md in Phase 1a.
 - The home OG image shows a missing-glyph box instead of the check mark in the "available for hire" badge (default OG font lacks U+2713). Present before Phase 1a. _Effort: 0.5 h._
-- Accessibility checks only run in the dark theme; add light theme.
 - Windows line endings: with `core.autocrlf=true`, `npm run format:check` fails locally on every tracked file while CI (Linux) passes. A `.gitattributes` with `* text=auto eol=lf` would make it consistent. _Effort: 0.5 h._
 - Lighthouse and bundle-size baseline were not part of the code change (see Phase 1a report).

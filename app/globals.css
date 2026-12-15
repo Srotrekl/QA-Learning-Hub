@@ -26,21 +26,72 @@
   --color-fail: #f85149;
   --color-border: #30363d;
 
-  /* Light mode overrides — set via data-theme="light" on html */
-  --color-bg-base-light: #ffffff;
-  --color-bg-surface-light: #f6f8fa;
-  --color-bg-elevated-light: #eaeef2;
-  --color-text-primary-light: #1f2328;
-  --color-text-secondary-light: #656d76;
-  --color-border-light: #d0d7de;
+  /* Text on top of --color-accent (buttons) */
+  --color-on-accent: #0d1117;
 }
+
+/* Variant for tweaks that only apply in the light theme, e.g. light:text-blue-700 */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
 
 :root {
   color-scheme: dark;
 }
 
+/*
+ * Light theme: re-declares the same tokens as the dark defaults above, so every component that
+ * uses var(--color-*) switches with the theme. Accent, pass and fail are darker variants because
+ * the dark-theme colors have a contrast ratio of only ~2-3:1 on white (WCAG AA needs 4.5:1).
+ * tests/lib/theme-contrast.test.ts checks the pairs listed there for both themes.
+ */
 [data-theme="light"] {
   color-scheme: light;
+
+  --color-bg-base: #ffffff;
+  --color-bg-surface: #f6f8fa;
+  --color-bg-elevated: #eaeef2;
+  --color-bg-overlay: #d0d7de;
+
+  --color-text-primary: #1f2328;
+  --color-text-secondary: #59636e;
+  --color-text-muted: #5f6872;
+
+  --color-accent: #00695c;
+  --color-accent-hover: #005a4e;
+  --color-accent-dim: rgba(0, 105, 92, 0.12);
+
+  --color-pass: #1a7f37;
+  --color-fail: #cf222e;
+  --color-border: #d0d7de;
+
+  --color-on-accent: #ffffff;
+}
+
+/*
+ * Code and terminal blocks (Sandpack, Pyodide output) stay dark in both themes. They use the
+ * dark Sandpack theme, so inside them the dark token values are restored.
+ * Keep these values identical to the dark defaults (checked by theme-contrast.test.ts).
+ */
+[data-theme="light"] .force-dark {
+  color-scheme: dark;
+
+  --color-bg-base: #0d1117;
+  --color-bg-surface: #161b22;
+  --color-bg-elevated: #21262d;
+  --color-bg-overlay: #30363d;
+
+  --color-text-primary: #e6edf3;
+  --color-text-secondary: #8b949e;
+  --color-text-muted: #848d97;
+
+  --color-accent: #00d4aa;
+  --color-accent-hover: #00b894;
+  --color-accent-dim: rgba(0, 212, 170, 0.15);
+
+  --color-pass: #3fb950;
+  --color-fail: #f85149;
+  --color-border: #30363d;
+
+  --color-on-accent: #0d1117;
 }
 
 body {
@@ -48,11 +99,6 @@ body {
   color: var(--color-text-primary);
   font-family: var(--font-sans), system-ui, sans-serif;
   min-height: 100dvh;
-}
-
-[data-theme="light"] body {
-  background-color: var(--color-bg-base-light);
-  color: var(--color-text-primary-light);
 }
 
 /* Smooth transitions for theme switch */

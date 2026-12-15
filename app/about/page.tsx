@@ -19,7 +19,8 @@ export default function AboutPage() {
           shown here is self-study, not commercial experience.
         </p>
         <p>
-          I am also learning to test <span className="text-purple-400">AI and LLM systems</span> for
+          I am also learning to test{" "}
+          <span className="light:text-purple-700 text-purple-400">AI and LLM systems</span> for
           security problems — prompt injection, PII leakage, jailbreaks.
         </p>
 
