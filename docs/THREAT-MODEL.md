@@ -1,4 +1,4 @@
-# Threat Model (v0.3 — Phase 1b: SQL Lab runtime and UI)
+# Threat Model (v0.4 — Phase 2: Bug Hunt)
 
 Simple STRIDE-based model. Updated after every implementation phase.
 Scope of this version: the current application (static Next.js site, 7 learning topics) plus the Phase 1a security baseline. Later modules (SQL Lab, Bug Hunt, ...) are not modelled yet.
@@ -132,3 +132,29 @@ Zod 4 compiles parsers with `new Function`, which a CSP without `'unsafe-eval'` 
 - **Schema preview:** the 3-row previews run `SELECT * FROM <table> LIMIT 3`; table names come from our own `schema.json`, never from user input, and the query goes through the same validator and Worker.
 - **Reference answers** ship in the bundle and are shown only after solving or after the 3rd hint (a UX gate, not a security control, see T16).
 - **Dependency:** new `@codemirror/lang-sql` 6.10.0; the other CodeMirror packages were already present via Sandpack and are now pinned explicitly with the same versions (no duplicates). `npm audit`: 0 findings.
+
+## 10. Bug Hunt (Phase 2)
+
+The Bug Hunt is a fully client-side exercise: a form with deliberate bugs, a bug report form and a deterministic rubric. No server component, no network request, no AI.
+
+### Entry points and assets
+
+- Entry points: the three fields of the buggy transfer form; the free-text fields of the bug report (title, environment, preconditions, steps, expected, actual, entered input); the stored reports in `localStorage` (`qa-hub:bug-hunt`).
+- Assets: integrity of the page (XSS), the visitor's browser storage, honest representation of what the score means.
+
+### Controls
+
+1. **Pure logic, no code execution:** the form behaviour (`lib/labs/bughunt/submit.ts`) and the evaluation are pure functions over strings and numbers. No `eval`, no `new Function`, no dynamic HTML. Regular expressions on user input are linear (anchored, no nested quantifiers), inputs are capped (`maxLength` and Zod).
+2. **Text is rendered as text:** all report fields are rendered by React as text; no `dangerouslySetInnerHTML`. A browser test saves a title with an `<img onerror>` payload and asserts that no `<img>` is created and no dialog opens.
+3. **Stored data is untrusted:** `parseBugHunt` fails closed (any invalid field, wrong version, oversized payload gives empty progress). Limits: 30 reports, 100 KB total, per-field lengths; unknown bug ids and areas are rejected by the schema. Covered by unit tests with corrupted and oversized data.
+4. **No hidden answer key:** the bug list, areas and explanations are bundled with the page (like T16). This is a learning exercise, not an exam; the UI says so. The matching runs the learner's input through the same logic the form uses, so it needs no keyword lists for the match.
+
+### Threats
+
+| #   | STRIDE | Threat                                                                 | Mitigation                                                                                                                                                      | Residual risk                                                                                             |
+| --- | ------ | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| T18 | T, E   | Stored XSS through report text that is saved and rendered again        | React text rendering, no raw HTML, Zod length limits, browser test with a payload                                                                               | Future code that adds raw HTML rendering would break this; the lint/grep audit and the test would flag it |
+| T19 | D, T   | Storage exhaustion or poisoned `localStorage`                          | 30 reports / 100 KB cap, Zod, fail closed                                                                                                                       | A user can fill their own storage up to the cap                                                           |
+| T20 | D      | Expensive input (regex or text processing)                             | Linear regexes, field length caps, no network                                                                                                                   | Low                                                                                                       |
+| T21 | I      | Reading the bug list from the bundle                                   | Not mitigated by design (T16)                                                                                                                                   | Accepted, stated in the UI                                                                                |
+| T22 | S      | Gaming the rubric with keyword stuffing or by copying the explanations | The rubric checks structure and completeness only; the UI says it does not judge factual quality; the match requires the learner's own input to trigger the bug | A determined user can obtain a high score without real understanding. Progress is self-reported (T4)      |

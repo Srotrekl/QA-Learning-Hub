@@ -12,6 +12,10 @@ export const cs: Messages = {
     sqlDescription:
       "14 cvičení na smyšlených bankovních datech. Dotazy běží v prohlížeči, bez serveru.",
     sqlMeta: "SQL · prakticky",
+    bugTitle: "Bug Hunt",
+    bugDescription:
+      "Najdi záměrné chyby ve formuláři bankovního převodu a napiš bug report. Hodnocení podle pevných pravidel, bez AI.",
+    bugMeta: "Bug reporting · prakticky",
   },
   hero: {
     badge: "✓ hledám práci",
