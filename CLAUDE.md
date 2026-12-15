@@ -62,4 +62,5 @@ Používej pouze tyto ověřené URL, žádné jiné nevymýšlej:
 - Effort: výchozí je medium. Zastav se a požádej mě o přepnutí na high, když: build nebo testy po upgradu padají bez jasné příčiny; nastavuješ nebo ladíš CSP; řešíš bezpečnost SQL Labu (Worker, timeout, blokování zápisů); ladíš flaky testy nebo problémy s CI/prostředím; hodnotíš bezpečnostní nález; měníš architekturu.
 - Když stejný problém nevyřešíš na dva pokusy, zastav se a požádej o high, místo dalšího zkoušení.
 - Po vyřešení mi napiš, že můžu vrátit effort na medium.
+- Vzhled nových modulů (od Fáze 1b): drž stávající design (barvy, typografie, rozestupy, komponenty, tmavý i světlý režim), žádný nový UI framework. Před kódem modulu popiš layout textovým náčrtem a počkej na schválení. Cíl: čistý vývojářský nástroj (zvýrazněný editor, tabulka výsledků, zelená/červená zpětná vazba s vysvětlením, ukazatel postupu). Mobil: aspoň čitelné zadání a výsledky. Animace střídmě, respektuj prefers-reduced-motion. Do reportu fáze přidej screenshoty z Vercel preview (desktop+mobil, světlý+tmavý).
 - Neprezentuj simulaci jako skutečné spuštění a nepřeháněj: jsem QA Tester, automatizace je self-study.
