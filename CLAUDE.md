@@ -59,4 +59,7 @@ Používej pouze tyto ověřené URL, žádné jiné nevymýšlej:
 - Nic nemaž, nepřepisuj existující obsah, nedělej reset ani force push bez mého souhlasu.
 - UI česky, technické pojmy anglicky.
 - Nové závislosti přesně pinované; žádné velké upgrady bez schválení.
+- Effort: výchozí je medium. Zastav se a požádej mě o přepnutí na high, když: build nebo testy po upgradu padají bez jasné příčiny; nastavuješ nebo ladíš CSP; řešíš bezpečnost SQL Labu (Worker, timeout, blokování zápisů); ladíš flaky testy nebo problémy s CI/prostředím; hodnotíš bezpečnostní nález; měníš architekturu.
+- Když stejný problém nevyřešíš na dva pokusy, zastav se a požádej o high, místo dalšího zkoušení.
+- Po vyřešení mi napiš, že můžu vrátit effort na medium.
 - Neprezentuj simulaci jako skutečné spuštění a nepřeháněj: jsem QA Tester, automatizace je self-study.
