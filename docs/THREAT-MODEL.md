@@ -1,4 +1,4 @@
-# Threat Model (v0.1 — Phase 1a)
+# Threat Model (v0.3 — Phase 1b: SQL Lab runtime and UI)
 
 Simple STRIDE-based model. Updated after every implementation phase.
 Scope of this version: the current application (static Next.js site, 7 learning topics) plus the Phase 1a security baseline. Later modules (SQL Lab, Bug Hunt, ...) are not modelled yet.
@@ -89,3 +89,46 @@ HSTS is not configured in the app: Vercel sends `Strict-Transport-Security` for 
 - Add Subresource Integrity or self-host Pyodide (affects bundle size and licensing review).
 - Verify branch protection on `main` (to be configured by the repository owner).
 - Update this document after every phase.
+
+## 9. SQL Lab runtime (Phase 1b)
+
+The SQL Lab runs user-typed SQL in the visitor's own browser: SQLite compiled to WebAssembly (`sql.js`, MIT), inside a Web Worker, against an in-memory database built from our own fictional seed data. There is no server component and no data leaves the browser.
+
+### Entry points and assets
+
+- Entry point: the SQL text typed by the user (untrusted input). Also: messages between page and Worker, and the exercise JSON (static content).
+- Assets: the visitor's browser session (CPU, memory, responsiveness), the integrity of the page, and the integrity of the bundled runtime files.
+
+### Controls (defense in depth, in the order a query meets them)
+
+1. **Validation on the page and again in the Worker** (`lib/labs/sql/validate.ts`): token-based, not a regular expression over raw text. Exactly one statement; it must start with SELECT or WITH; no INSERT, UPDATE, DELETE, REPLACE INTO, DROP, ALTER, CREATE, ATTACH, DETACH, PRAGMA, VACUUM, transactions; no load_extension, readfile, writefile, fts3_tokenizer, zeroblob, randomblob (also when called through a quoted name); control characters, unterminated strings/comments and queries over 2000 characters are rejected. Covered by a corpus of 75 attack and edge-case tests.
+2. **Read-only database** (`PRAGMA query_only = ON`): every write fails even if the validator had a bug. Tested with the validator bypassed on purpose.
+3. **Memory cap** (`PRAGMA hard_heap_limit` = 64 MiB): a query such as `printf('%900000000s','x')` would otherwise allocate ~900 MB. Now it fails immediately with "out of memory". Found during this phase and covered by unit and browser tests. The `wasmMemory` option of sql.js did not limit memory, so it is not used.
+4. **Time limit** (2 s): the page terminates the Worker if a query runs longer (e.g. an endless recursive CTE). The next query starts a new Worker, i.e. a clean database. Tested in a real browser.
+5. **Result caps**: at most 500 rows and 300 characters per cell, enforced in the Worker and checked again on the page.
+6. **Isolation**: the Worker has no DOM and cannot reach `localStorage` or cookies; the user's SQL cannot execute JavaScript. Messages in both directions are validated with Zod and malformed messages terminate the Worker.
+7. **Local hosting**: the WASM file is served from our origin (`public/vendor/sql.js/`), never from a CDN; a unit test fails if it drifts from the installed `sql.js` build. A browser test asserts that no request leaves our origin and that the engine is not downloaded on the home page.
+
+### Threats
+
+| #   | STRIDE | Threat                                                            | Mitigation                                        | Residual risk                                                                                                                                     |
+| --- | ------ | ----------------------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| T12 | T, E   | SQL that writes, changes the schema, attaches files or loads code | Layers 1–2                                        | The validator is not a full SQL parser; layer 2 can be switched off by PRAGMA, which is exactly why layer 1 rejects PRAGMA (documented in a test) |
+| T13 | D      | Expensive query freezes the tab                                   | Worker + 2 s termination (layer 4)                | A query can use CPU for up to 2 s                                                                                                                 |
+| T14 | D      | Memory bomb                                                       | Heap cap (layer 3), deny-list, query length limit | WASM memory already grown by the Worker is only released when the Worker is terminated                                                            |
+| T15 | T      | Compromised or swapped runtime file                               | Self-hosted, pinned version, hash-drift test      | A committed binary must be reviewed on every sql.js upgrade                                                                                       |
+| T16 | I      | Learners read the answer key from the bundle                      | Not mitigated by design                           | Reference queries ship to the browser. This is a learning tool, not an exam                                                                       |
+| T17 | S, T   | Forged Worker messages                                            | Zod validation of every message, size caps        | Same-origin code that is already compromised could talk to the Worker                                                                             |
+
+### CSP finding from this phase
+
+Zod 4 compiles parsers with `new Function`, which a CSP without `'unsafe-eval'` reports and would block once enforced. It surfaced as 5 report-only violations in the browser test. Fixed by setting Zod to `jitless` globally (`lib/zod-config.ts`); the browser test now asserts that /labs/sql raises no CSP violation. The Worker script and the WASM file load under the current policy (`'self'`, `'wasm-unsafe-eval'`).
+
+### UI layer (Phase 1b, full SQL Lab)
+
+- **Editor:** CodeMirror 6 (MIT, pinned, lazy-loaded only on /labs/sql, desktop only; mobile uses a plain textarea). It is a text input: user SQL is never rendered as HTML and never evaluated as JavaScript. Tab is not bound, so keyboard users are not trapped. It injects inline styles, allowed by the current report-only CSP (backlog: nonce when CSP is enforced).
+- **Rendering:** all cells, messages and exercise text are rendered by React as text; no `dangerouslySetInnerHTML`. Result and preview tables only receive data that already passed the Worker response schema (row/cell caps).
+- **Progress:** `qa-hub:sql-lab` is untrusted input (T4 applies): Zod schema, unknown ids dropped, hint counts bounded 0–3, fail closed to empty progress. Unit-tested with corrupted and malicious values; a browser test injects an `<img onerror>` id and expects empty progress.
+- **Schema preview:** the 3-row previews run `SELECT * FROM <table> LIMIT 3`; table names come from our own `schema.json`, never from user input, and the query goes through the same validator and Worker.
+- **Reference answers** ship in the bundle and are shown only after solving or after the 3rd hint (a UX gate, not a security control, see T16).
+- **Dependency:** new `@codemirror/lang-sql` 6.10.0; the other CodeMirror packages were already present via Sandpack and are now pinned explicitly with the same versions (no duplicates). `npm audit`: 0 findings.

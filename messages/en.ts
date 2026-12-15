@@ -1,5 +1,6 @@
 export type Messages = {
-  nav: { about: string; github: string };
+  nav: { about: string; github: string; labs: string };
+  labs: { heading: string; sqlTitle: string; sqlDescription: string; sqlMeta: string };
   hero: {
     badge: string;
     title: string;
@@ -45,6 +46,14 @@ export const en: Messages = {
   nav: {
     about: "About",
     github: "GitHub",
+    labs: "Labs",
+  },
+  labs: {
+    heading: "Labs: practice",
+    sqlTitle: "SQL Lab",
+    sqlDescription:
+      "14 exercises on fictional bank data. Queries run in your browser, no server. (Exercise text is in Czech.)",
+    sqlMeta: "SQL · hands-on",
   },
   hero: {
     badge: "✓ available for hire",

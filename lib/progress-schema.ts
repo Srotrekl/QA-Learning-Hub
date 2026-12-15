@@ -1,4 +1,5 @@
 import { z } from "zod";
+import "@/lib/zod-config";
 
 // Zod schema = popis tvaru dat, který se za běhu ověří (TypeScript typy za běhu neexistují).
 // localStorage může kdokoli upravit v DevTools, proto je to nedůvěryhodný vstup.

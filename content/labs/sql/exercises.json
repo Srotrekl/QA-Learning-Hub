@@ -1,0 +1,322 @@
+[
+  {
+    "id": "sql-01-select",
+    "order": 1,
+    "title": "Seznam klientů",
+    "concept": "SELECT: výběr sloupců",
+    "kind": "write",
+    "difficulty": "easy",
+    "tables": ["customers"],
+    "task": "Vypiš jméno a město všech klientů banky.",
+    "expectedColumns": ["name", "city"],
+    "starterQuery": "-- Sem napiš dotaz\n",
+    "referenceQuery": "SELECT name, city FROM customers;",
+    "comparison": { "ordered": false },
+    "hints": [
+      "Potřebuješ jen dva sloupce, ne celou tabulku.",
+      "Za SELECT vyjmenuj sloupce oddělené čárkou, za FROM napiš název tabulky.",
+      "Tvar dotazu: SELECT sloupec1, sloupec2 FROM tabulka;"
+    ],
+    "explanation": "SELECT určuje, které sloupce se vrátí, FROM říká, z které tabulky. Hvězdička (SELECT *) vrátí všechny sloupce, ale v praxi i v testování je lepší vypsat jen sloupce, které opravdu potřebuješ. Pořadí sloupců ve výsledku odpovídá pořadí, v jakém je za SELECT napíšeš."
+  },
+  {
+    "id": "sql-02-where",
+    "order": 2,
+    "title": "Spořicí účty",
+    "concept": "WHERE: jedna podmínka",
+    "kind": "write",
+    "difficulty": "easy",
+    "tables": ["accounts"],
+    "task": "Vypiš číslo účtu a zůstatek všech spořicích účtů (account_type je 'savings').\n\nWHERE filtruje řádky podle podmínky. Porovnávat můžeš pomocí =, <>, <, >, <= a >=. Text se píše do apostrofů, např. 'savings'.",
+    "expectedColumns": ["account_number", "balance"],
+    "starterQuery": "-- Sem napiš dotaz\n",
+    "referenceQuery": "SELECT account_number, balance FROM accounts WHERE account_type = 'savings';",
+    "comparison": { "ordered": false },
+    "hints": [
+      "Hledáš podmínku na sloupec account_type.",
+      "Podmínka se píše za FROM a začíná slovem WHERE.",
+      "Text musí být v apostrofech: account_type = 'savings'."
+    ],
+    "explanation": "WHERE se vyhodnocuje pro každý řádek zvlášť a do výsledku propustí jen řádky, pro které platí. Text se porovnává s apostrofy, čísla bez nich. Pozor, v SQL se používá jedno = (ne ==)."
+  },
+  {
+    "id": "sql-03-and-between",
+    "order": 3,
+    "title": "Březnové platby nad 5 000 Kč",
+    "concept": "AND, BETWEEN, filtr podle data",
+    "kind": "write",
+    "difficulty": "easy",
+    "tables": ["transactions"],
+    "task": "Najdi platby (type je 'payment') zaúčtované v březnu 2026 s částkou vyšší než 5 000 Kč. Vypiš id, account_id, booked_at a amount.\n\nPodmínky se spojují pomocí AND. BETWEEN a AND vybere hodnoty od-do včetně krajů, např. booked_at BETWEEN '2026-03-01' AND '2026-03-31'. Datumy jsou text ve formátu RRRR-MM-DD.",
+    "expectedColumns": ["id", "account_id", "booked_at", "amount"],
+    "starterQuery": "-- Sem napiš dotaz\n",
+    "referenceQuery": "SELECT id, account_id, booked_at, amount FROM transactions WHERE type = 'payment' AND booked_at BETWEEN '2026-03-01' AND '2026-03-31' AND amount > 5000;",
+    "comparison": { "ordered": false },
+    "hints": [
+      "Potřebuješ tři podmínky najednou: typ, období a částku.",
+      "Spoj je pomocí AND. Období zapiš jako BETWEEN od AND do.",
+      "Pozor na hranici: 'nad 5 000' znamená > 5000, ne >= 5000."
+    ],
+    "explanation": "AND vyžaduje, aby platily všechny podmínky. BETWEEN zahrnuje obě hranice. Protože jsou datumy v ISO formátu, porovnávají se jako text ve správném pořadí. V datech je záměrně platba přesně 5 000 Kč: patří do výsledku? Ne, zadání říká 'nad', takže > 5000. Testeři takové hraniční hodnoty hledají cíleně."
+  },
+  {
+    "id": "sql-04-order-limit",
+    "order": 4,
+    "title": "Pět největších plateb",
+    "concept": "ORDER BY, DESC, LIMIT",
+    "kind": "write",
+    "difficulty": "easy",
+    "tables": ["transactions"],
+    "task": "Vypiš id a amount pěti největších plateb (type je 'payment') za celou dobu, od největší po nejmenší.\n\nORDER BY řadí výsledek (DESC = sestupně), LIMIT n omezí počet řádků.",
+    "expectedColumns": ["id", "amount"],
+    "starterQuery": "-- Sem napiš dotaz\n",
+    "referenceQuery": "SELECT id, amount FROM transactions WHERE type = 'payment' ORDER BY amount DESC LIMIT 5;",
+    "comparison": { "ordered": true },
+    "hints": [
+      "Nejdřív vyfiltruj platby, pak je seřaď.",
+      "Řadíš podle sloupce amount a to sestupně (DESC).",
+      "Na konec přidej LIMIT 5."
+    ],
+    "explanation": "Bez ORDER BY SQL negarantuje žádné pořadí řádků, i když se výsledek často zdá seřazený. Proto se v tomto cvičení pořadí kontroluje. LIMIT bez ORDER BY by vrátil libovolných pět řádků."
+  },
+  {
+    "id": "sql-05-aggregates",
+    "order": 5,
+    "title": "Statistika březnových plateb",
+    "concept": "COUNT, SUM, AVG, MIN, MAX",
+    "kind": "write",
+    "difficulty": "medium",
+    "tables": ["transactions"],
+    "task": "Pro platby (type je 'payment') zaúčtované v březnu 2026 spočítej jedním dotazem: počet (payments_count), součet (total), průměr (avg_amount), nejmenší (min_amount) a největší (max_amount) částku.\n\nAgregační funkce spojí více řádků do jedné hodnoty. Název výsledného sloupce nastavíš pomocí AS.",
+    "expectedColumns": ["payments_count", "total", "avg_amount", "min_amount", "max_amount"],
+    "starterQuery": "-- Sem napiš dotaz\n",
+    "referenceQuery": "SELECT COUNT(*) AS payments_count, SUM(amount) AS total, AVG(amount) AS avg_amount, MIN(amount) AS min_amount, MAX(amount) AS max_amount FROM transactions WHERE type = 'payment' AND booked_at BETWEEN '2026-03-01' AND '2026-03-31';",
+    "comparison": { "ordered": false },
+    "hints": [
+      "Všech pět hodnot může vypočítat jeden SELECT.",
+      "Použij COUNT(*), SUM(amount), AVG(amount), MIN(amount), MAX(amount) a pojmenuj je přes AS.",
+      "WHERE se použije dřív než agregace: nejdřív se vyfiltrují řádky, pak se počítá."
+    ],
+    "explanation": "Agregace se počítají nad řádky, které prošly WHERE. Výsledkem je jeden řádek. AVG vrací desetinné číslo, proto se při porovnání čísel používá drobná tolerance."
+  },
+  {
+    "id": "sql-06-read-and-or",
+    "order": 6,
+    "title": "Co tento dotaz vrátí?",
+    "concept": "Priorita AND před OR",
+    "kind": "read",
+    "difficulty": "medium",
+    "tables": ["transactions"],
+    "task": "Kolega napsal dotaz, který má najít 'výběry od 6 000 Kč výš, nebo cokoli od 50 000 Kč výš'. Aniž bys ho spustil, urči, které řádky vrátí. (Jde o pochopení priority operátorů: AND se vyhodnocuje dřív než OR.)",
+    "read": {
+      "query": "SELECT id, amount\nFROM transactions\nWHERE type = 'withdrawal' AND amount >= 6000\n   OR amount >= 50000\nORDER BY id;",
+      "question": "Které řádky dotaz vrátí?",
+      "columns": ["id", "amount"],
+      "options": [
+        {
+          "rows": [
+            [28, 8000],
+            [29, 6000],
+            [31, 7000]
+          ]
+        },
+        {
+          "rows": [
+            [40, 50000],
+            [41, 100000]
+          ]
+        },
+        {
+          "rows": [
+            [28, 8000],
+            [29, 6000],
+            [31, 7000],
+            [40, 50000],
+            [41, 100000]
+          ]
+        },
+        {
+          "rows": [
+            [26, 5000],
+            [28, 8000],
+            [29, 6000],
+            [31, 7000],
+            [40, 50000],
+            [41, 100000]
+          ]
+        }
+      ],
+      "correctIndex": 2
+    },
+    "hints": [
+      "Podmínka má dvě větve spojené OR.",
+      "AND má přednost před OR, takže první větev je 'výběr A ZÁROVEŇ částka >= 6000'.",
+      "Druhá větev (amount >= 50000) platí pro všechny typy transakcí."
+    ],
+    "explanation": "Dotaz se vyhodnotí jako (type = 'withdrawal' AND amount >= 6000) OR (amount >= 50000). Proto se k výběrům nad 6 000 přidají i vklady 50 000 a 100 000 Kč. Chceš-li jiný význam, musíš použít závorky. Chybějící závorky u AND/OR jsou častý zdroj chyb v dotazech a skvělé místo pro hledání bugů."
+  },
+  {
+    "id": "sql-07-fix-missing-where",
+    "order": 7,
+    "title": "AI dotaz: průměrný výběr v březnu",
+    "concept": "Chybějící podmínka WHERE",
+    "kind": "fix",
+    "framing": "ai-review",
+    "difficulty": "medium",
+    "tables": ["transactions"],
+    "task": "Tento dotaz napsala AI. Zadání znělo: 'Jaká je průměrná částka výběru z účtu (type 'withdrawal') v březnu 2026?' Dotaz se spustí bez chyby a vrátí číslo. Je správně? Nejdřív rozhodni, pak ho případně oprav.",
+    "expectedColumns": ["avg_withdrawal"],
+    "reviewVerdict": "incorrect",
+    "starterQuery": "SELECT AVG(amount) AS avg_withdrawal\nFROM transactions\nWHERE booked_at BETWEEN '2026-03-01' AND '2026-03-31';",
+    "referenceQuery": "SELECT AVG(amount) AS avg_withdrawal FROM transactions WHERE type = 'withdrawal' AND booked_at BETWEEN '2026-03-01' AND '2026-03-31';",
+    "comparison": { "ordered": false },
+    "hints": [
+      "Dotaz omezuje období, ale co říká zadání o typu transakce?",
+      "Průměr se teď počítá ze všech březnových transakcí, tedy i z plateb a vkladů.",
+      "Přidej podmínku type = 'withdrawal' spojenou přes AND."
+    ],
+    "explanation": "Dotaz je syntakticky správný a vrátí věrohodné číslo, což je právě nebezpečné: chybu nepoznáš podle chybové hlášky, jen když porovnáš výsledek s požadavkem. Chybějící WHERE podmínka je typický logický bug. Správný průměr je jen z výběrů; původní dotaz zahrnoval i vklady a platby."
+  },
+  {
+    "id": "sql-08-group-by",
+    "order": 8,
+    "title": "Platby podle účtu",
+    "concept": "GROUP BY na jedné tabulce",
+    "kind": "write",
+    "difficulty": "medium",
+    "tables": ["transactions"],
+    "task": "Pro každý účet spočítej počet (payments_count) a součet (total) jeho plateb (type je 'payment') zaúčtovaných v březnu 2026. Vypiš account_id, payments_count a total, seřazené podle total od největšího.\n\nGROUP BY seskupí řádky se stejnou hodnotou a agregační funkce se spočítá zvlášť pro každou skupinu.",
+    "expectedColumns": ["account_id", "payments_count", "total"],
+    "starterQuery": "-- Sem napiš dotaz\n",
+    "referenceQuery": "SELECT account_id, COUNT(*) AS payments_count, SUM(amount) AS total FROM transactions WHERE type = 'payment' AND booked_at BETWEEN '2026-03-01' AND '2026-03-31' GROUP BY account_id ORDER BY total DESC;",
+    "comparison": { "ordered": true },
+    "hints": [
+      "Chceš jednu řádku za každý účet, takže seskupuješ podle account_id.",
+      "Sloupec account_id patří do SELECT i do GROUP BY, ostatní sloupce jsou agregace.",
+      "WHERE patří před GROUP BY, ORDER BY až za něj."
+    ],
+    "explanation": "Pořadí klauzulí je pevné: FROM, WHERE, GROUP BY, ORDER BY. WHERE filtruje řádky před seskupením. Každý sloupec ve SELECT je buď v GROUP BY, nebo uvnitř agregační funkce."
+  },
+  {
+    "id": "sql-09-fix-group-by",
+    "order": 9,
+    "title": "Špatný GROUP BY",
+    "concept": "Nesloučený sloupec ve SELECT",
+    "kind": "fix",
+    "difficulty": "medium",
+    "tables": ["transactions"],
+    "task": "Kolegyně chtěla zjistit průměrnou částku transakce pro každý typ transakce (type) v březnu 2026. Dotaz jí nehlásí žádnou chybu, ale výsledek nevypadá důvěryhodně. Zkontroluj ho a oprav. Výsledek má mít sloupce type a avg_amount.",
+    "expectedColumns": ["type", "avg_amount"],
+    "starterQuery": "SELECT type, account_id, AVG(amount) AS avg_amount\nFROM transactions\nWHERE booked_at BETWEEN '2026-03-01' AND '2026-03-31'\nGROUP BY type;",
+    "referenceQuery": "SELECT type, AVG(amount) AS avg_amount FROM transactions WHERE booked_at BETWEEN '2026-03-01' AND '2026-03-31' GROUP BY type;",
+    "comparison": { "ordered": false },
+    "hints": [
+      "Kolik řádků dotaz vrací a podle čeho se seskupuje?",
+      "Sloupec account_id není v GROUP BY a není ani agregovaný. Jakou hodnotu má pro celou skupinu?",
+      "Zadání po tobě nechce account_id, odstraň ho ze SELECT."
+    ],
+    "explanation": "Sloupec account_id není ani v GROUP BY, ani v agregační funkci, takže pro skupinu nedává smysl: skupina typu 'payment' obsahuje mnoho účtů. PostgreSQL by takový dotaz odmítl chybou ('column must appear in the GROUP BY clause or be used in an aggregate function'). SQLite, které tu používáme, dotaz tiše spustí a vrátí libovolnou hodnotu z některého řádku skupiny. Proto je tahle chyba v SQLite zákeřná: nic nespadne, ale data jsou zavádějící."
+  },
+  {
+    "id": "sql-10-having",
+    "order": 10,
+    "title": "Účty s vysokými výběry",
+    "concept": "HAVING: filtr po seskupení",
+    "kind": "write",
+    "difficulty": "medium",
+    "tables": ["transactions"],
+    "task": "Najdi účty, z nichž bylo v březnu 2026 vybráno (type je 'withdrawal') celkem víc než 10 000 Kč. Vypiš account_id a součet výběrů jako total_withdrawn.\n\nWHERE filtruje řádky před seskupením, HAVING filtruje už hotové skupiny (např. podle součtu).",
+    "expectedColumns": ["account_id", "total_withdrawn"],
+    "starterQuery": "-- Sem napiš dotaz\n",
+    "referenceQuery": "SELECT account_id, SUM(amount) AS total_withdrawn FROM transactions WHERE type = 'withdrawal' AND booked_at BETWEEN '2026-03-01' AND '2026-03-31' GROUP BY account_id HAVING SUM(amount) > 10000;",
+    "comparison": { "ordered": false },
+    "hints": [
+      "Součet výběrů na účet se počítá přes GROUP BY.",
+      "Podmínku na součet nemůžeš dát do WHERE, protože součet v té chvíli ještě neexistuje.",
+      "Použij HAVING SUM(amount) > 10000 za GROUP BY."
+    ],
+    "explanation": "WHERE běží před seskupením a nezná agregace, HAVING běží po seskupení a agregace používat smí. Typ transakce a období patří do WHERE (filtrují řádky), podmínka na součet do HAVING (filtruje skupiny)."
+  },
+  {
+    "id": "sql-11-join",
+    "order": 11,
+    "title": "Klient a jeho spořicí účty",
+    "concept": "JOIN dvou tabulek",
+    "kind": "write",
+    "difficulty": "medium",
+    "tables": ["customers", "accounts"],
+    "task": "Vypiš jméno klienta (name) a číslo účtu (account_number) pro všechny spořicí účty (account_type je 'savings'). Seřaď podle jména klienta.\n\nJOIN spojí řádky dvou tabulek podle společné hodnoty: FROM customers c JOIN accounts a ON a.customer_id = c.id. Písmena c a a jsou zkratky (aliasy) tabulek. Tabulek lze spojovat víc za sebou, každé další spojení je jen další JOIN ... ON ... , např. FROM a JOIN b ON b.a_id = a.id JOIN c ON c.b_id = b.id.",
+    "expectedColumns": ["name", "account_number"],
+    "starterQuery": "-- Sem napiš dotaz\n",
+    "referenceQuery": "SELECT c.name, a.account_number FROM customers c JOIN accounts a ON a.customer_id = c.id WHERE a.account_type = 'savings' ORDER BY c.name;",
+    "comparison": { "ordered": true },
+    "hints": [
+      "Potřebuješ obě tabulky: jméno je v customers, číslo účtu v accounts.",
+      "Spojuješ přes vazbu accounts.customer_id = customers.id (viz panel Schéma).",
+      "Filtr na account_type a řazení podle jména přidej až za JOIN."
+    ],
+    "explanation": "JOIN (INNER JOIN) vrátí jen řádky, které mají protějšek v obou tabulkách. Klient bez účtu by ve výsledku nebyl. Podmínka ON říká, jak se řádky párují. Pokud ON zapomeneš nebo špatně napíšeš, dostaneš nesmyslné kombinace všech řádků se všemi."
+  },
+  {
+    "id": "sql-12-fix-join-duplicates",
+    "order": 12,
+    "title": "AI dotaz: kolik klientů platilo v březnu",
+    "concept": "JOIN zdvojí řádky, COUNT(DISTINCT)",
+    "kind": "fix",
+    "framing": "ai-review",
+    "difficulty": "hard",
+    "tables": ["customers", "accounts", "transactions"],
+    "task": "Tento dotaz napsala AI. Zadání znělo: 'Kolik různých klientů provedlo v březnu 2026 aspoň jednu platbu?' Dotaz se spustí a vrátí číslo. Je správně? Nejdřív rozhodni, pak ho případně oprav.",
+    "expectedColumns": ["paying_customers"],
+    "reviewVerdict": "incorrect",
+    "starterQuery": "SELECT COUNT(*) AS paying_customers\nFROM customers c\nJOIN accounts a ON a.customer_id = c.id\nJOIN transactions t ON t.account_id = a.id\nWHERE t.type = 'payment'\n  AND t.booked_at BETWEEN '2026-03-01' AND '2026-03-31';",
+    "referenceQuery": "SELECT COUNT(DISTINCT c.id) AS paying_customers FROM customers c JOIN accounts a ON a.customer_id = c.id JOIN transactions t ON t.account_id = a.id WHERE t.type = 'payment' AND t.booked_at BETWEEN '2026-03-01' AND '2026-03-31';",
+    "comparison": { "ordered": false },
+    "hints": [
+      "Co přesně počítá COUNT(*) po spojení tří tabulek: klienty, nebo něco jiného?",
+      "Po JOINu je jeden řádek za každou platbu. Klient s více platbami se tedy objeví vícekrát.",
+      "Počítej jen různé klienty: COUNT(DISTINCT c.id)."
+    ],
+    "explanation": "Po spojení customers, accounts a transactions odpovídá jeden řádek jedné platbě, ne jednomu klientovi. COUNT(*) proto spočítá platby. Klient se zdvojí tolikrát, kolik má plateb. DISTINCT počítá každého klienta jen jednou. Při JOINu 1:N vždy zkontroluj, co jeden řádek výsledku znamená."
+  },
+  {
+    "id": "sql-13-left-join",
+    "order": 13,
+    "title": "Klienti bez účtu",
+    "concept": "LEFT JOIN a IS NULL",
+    "kind": "write",
+    "difficulty": "hard",
+    "tables": ["customers", "accounts"],
+    "task": "Najdi klienty, kteří nemají žádný účet. Vypiš id a name.\n\nLEFT JOIN vrátí všechny řádky levé tabulky, i když nemají protějšek v pravé. Chybějící hodnoty z pravé tabulky jsou NULL a testují se pomocí IS NULL (ne = NULL).",
+    "expectedColumns": ["id", "name"],
+    "starterQuery": "-- Sem napiš dotaz\n",
+    "referenceQuery": "SELECT c.id, c.name FROM customers c LEFT JOIN accounts a ON a.customer_id = c.id WHERE a.id IS NULL;",
+    "comparison": { "ordered": false },
+    "hints": [
+      "Začni od customers a připoj accounts tak, aby klienti bez účtu nezmizeli.",
+      "U klientů bez účtu jsou sloupce z accounts NULL.",
+      "Přidej WHERE a.id IS NULL."
+    ],
+    "explanation": "Na stejných datech vrátí INNER JOIN customers a accounts 15 řádků (jen klienty s účtem, klient se třemi účty tam je třikrát). LEFT JOIN vrátí 17 řádků: těch 15 plus 2 klienty bez účtu s hodnotami NULL v pravé části. Právě tyto řádky s NULL najde podmínka IS NULL. Porovnání = NULL nikdy neplatí, proto se musí používat IS NULL."
+  },
+  {
+    "id": "sql-14-orphans",
+    "order": 14,
+    "title": "Kontrola konzistence: osiřelé transakce",
+    "concept": "LEFT JOIN jako kontrola integrity dat",
+    "kind": "write",
+    "difficulty": "hard",
+    "tables": ["transactions", "accounts"],
+    "task": "Jsi tester a právě proběhl test migrace dat. Chceš ověřit konzistenci: v tabulce transactions nesmí existovat transakce, jejíž account_id neexistuje v accounts (osiřelý záznam). Najdi všechny takové transakce a vypiš id, account_id, booked_at a amount. Výsledek by pak patřil do bug reportu.",
+    "expectedColumns": ["id", "account_id", "booked_at", "amount"],
+    "starterQuery": "-- Sem napiš dotaz\n",
+    "referenceQuery": "SELECT t.id, t.account_id, t.booked_at, t.amount FROM transactions t LEFT JOIN accounts a ON a.id = t.account_id WHERE a.id IS NULL;",
+    "comparison": { "ordered": false },
+    "hints": [
+      "Hledáš transakce, které nemají protějšek v accounts.",
+      "To je stejný princip jako u klientů bez účtu, jen s jinými tabulkami.",
+      "Začni od transactions, připoj accounts přes LEFT JOIN a hledej a.id IS NULL."
+    ],
+    "explanation": "Databáze v tomto cvičení nehlídá vazbu mezi tabulkami, takže vznikly dva osiřelé záznamy. Takové kontroly konzistence tester dělá po migraci dat nebo importu. Dobrý bug report by obsahoval dotaz, počet nalezených řádků a jejich id. Stejný dotaz s INNER JOIN by osiřelé řádky nikdy neukázal, protože je při spojení zahodí."
+  }
+]

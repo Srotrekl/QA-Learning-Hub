@@ -1,4 +1,5 @@
 import { getAllTopics } from "@/lib/topics";
+import { LabsSection } from "@/components/LabsSection";
 import { AnimatedHero, AnimatedTopicGrid, TopicsSectionHeading } from "@/components/HomeAnimations";
 
 export default async function HomePage() {
@@ -22,6 +23,8 @@ export default async function HomePage() {
         <TopicsSectionHeading count={topics.length} />
         <AnimatedTopicGrid topics={sorted} />
       </section>
+
+      <LabsSection />
     </>
   );
 }
