@@ -17,3 +17,11 @@ Kontrolní otázky po každé fázi. Odpovídej vlastními slovy, bez kopírová
 3. Zpětná vazba u špatného dotazu říká jen, v čem se výsledek liší (počet řádků, sloupce, pořadí, duplicity), ne správná data. Proč se porovnávají výsledky a ne text dotazu, a proč se pořadí řádků kontroluje jen u cvičení s ORDER BY?
 4. Progress v `qa-hub:sql-lab` se čte přes Zod a při poškození se vrátí prázdný. Co přesně se stane s neznámým id cvičení nebo s hodnotou `hints` 99 a proč je „fail closed“ lepší než opravit, co jde?
 5. V cvičeních 7 a 12 dotaz od AI proběhne bez chyby, a přitom je špatně. Jak bys v praxi poznal, že výsledek odpovídá zadání, a proč je „spustil se bez chyby“ nedostatečný test?
+
+## Fáze 2 — Bug Hunt
+
+1. Jaký je rozdíl mezi závažností (severity) a prioritou (priority) bug reportu? Najdi v cvičení jednu chybu s vysokou závažností a jednu s nízkou prioritou a vysvětli, proč se u nich ty dvě hodnoty liší.
+2. Pole Částka platí od 1 do 100 000 Kč včetně hranic a zpráva má 0 až 35 znaků. Které hodnoty bys vyzkoušel podle analýzy hraničních hodnot a jaký typ programátorské chyby („o jedničku“) tyhle testy odhalí?
+3. Proč má dobrý bug report přesně zadané hodnoty v krocích a odděleně očekávaný a skutečný výsledek? Co je špatně na reportu „Převod nefunguje“ a co by s ním musel udělat vývojář?
+4. Texty bug reportů se ukládají do localStorage a pak se znovu zobrazují na stránce. Proč se vykreslují jako obyčejný text, co by se stalo se zprávou `<img src=x onerror=...>`, kdyby se vložila jako HTML, a proč se při uložení kontroluje délka i celková velikost a při poškozených datech se vrací prázdný stav?
+5. Aplikace pozná nalezenou chybu tak, že zadaný vstup spustí přes stejnou logiku jako chybný formulář, a ne hledáním klíčových slov v textu. Jaké jsou výhody a nevýhody? A co rubrika záměrně neposuzuje a proč nelze tvrdit, že seznam chyb v takové veřejné aplikaci je utajený?

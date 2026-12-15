@@ -27,6 +27,13 @@ Server-side `/api/ai` route giving progressive hints, bug-report feedback and in
 
 Scope as described in the original prompt. Not scheduled.
 
+## Bug Hunt extensions
+
+- Second scenario: shopping cart (planned as optional in the original scope). _Effort: 6–8 h incl. bugs, rubric data and tests._
+- Edit or delete saved reports, export reports as Markdown for a portfolio. _Effort: 2–3 h._
+- More bugs per scenario (e.g. double submit, focus handling, keyboard behaviour). _Effort: 2–4 h._
+- The Bug Hunt UI is Czech only (like the SQL Lab). _Effort: 2–3 h._
+
 ## SQL Lab extensions
 
 - Subqueries (scalar, IN / NOT IN, EXISTS) as a follow-up exercise set. Deliberately left out of the first 14 exercises so that no exercise needs a concept taught later. The grader already accepts a NOT IN / NOT EXISTS solution for exercises 13 and 14, because it compares results, not query text. _Value: completes the learning outcomes list; effort: 4–6 h for 3–4 exercises plus tests._
