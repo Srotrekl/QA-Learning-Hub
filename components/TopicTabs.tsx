@@ -167,7 +167,12 @@ function CodePanel({ topic }: { topic: Topic }) {
           </div>
 
           <div className="overflow-hidden rounded-md border border-[var(--color-border)] bg-[var(--color-bg-surface)]">
-            <pre className="overflow-x-auto p-4 text-sm leading-relaxed text-[var(--color-text-primary)]">
+            <pre
+              // scrollable regions must be reachable and named for keyboard users
+              tabIndex={0}
+              aria-label={`Code: ${example.label}`}
+              className="overflow-x-auto p-4 text-sm leading-relaxed text-[var(--color-text-primary)]"
+            >
               <code>{example.code}</code>
             </pre>
           </div>
@@ -264,7 +269,8 @@ export function TopicTabs({ topic }: TopicTabsProps) {
               role="tab"
               id={`tab-${tab.id}`}
               aria-selected={isActive}
-              aria-controls={`panel-${tab.id}`}
+              // only the active tab has a mounted panel, so only it may point to one
+              aria-controls={isActive ? `panel-${tab.id}` : undefined}
               tabIndex={isActive ? 0 : -1}
               onClick={() => setActiveTab(tab.id)}
               onKeyDown={(e) => handleKeyDown(e, index)}
