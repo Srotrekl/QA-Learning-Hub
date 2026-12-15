@@ -1,14 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { parseCompleted } from "@/lib/progress-schema";
 
 const STORAGE_KEY = "qa-hub:completed";
 
 function readCompleted(): Set<string> {
   if (typeof window === "undefined") return new Set();
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? new Set(JSON.parse(raw) as string[]) : new Set();
+    return parseCompleted(localStorage.getItem(STORAGE_KEY));
   } catch {
     return new Set();
   }
