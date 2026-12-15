@@ -51,7 +51,7 @@ export function AnimatedHero() {
           {t.hero.browseTopics}
         </a>
         <a
-          href="https://github.com/Srotrekl"
+          href="https://github.com/Srotrekl/QA-Learning-Hub"
           target="_blank"
           rel="noopener noreferrer"
           className="rounded-md border border-[var(--color-border)] bg-transparent px-4 py-2 font-mono text-sm text-[var(--color-text-muted)] transition-colors hover:border-[var(--color-border)] hover:text-[var(--color-text-secondary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"

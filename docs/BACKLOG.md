@@ -1,0 +1,44 @@
+# Backlog
+
+Ideas deliberately kept out of the current phase. Each item has value and a rough effort estimate. Estimates are planning guesses, not commitments.
+
+## Optional modules
+
+### AI Tutor (formerly Phase 4) — optional, not planned
+
+Server-side `/api/ai` route giving progressive hints, bug-report feedback and interview simulation. Static hints would always remain available.
+
+- **Value:** nice demo for AI/LLM topics; least important for recruiters.
+- **Effort:** 15–24 h plus ongoing maintenance.
+- **Cost (estimate, must be re-verified before any work):** AI disabled = effectively zero extra cost on the current free hosting. AI enabled needs a shared rate-limit/budget store (e.g. a Redis service) and paid model usage; a small demo can stay in single-digit EUR per month only if hard spending limits are set at the provider.
+- **Risks:**
+  - Denial-of-wallet: needs per-user and global daily limits in a shared store, not process memory.
+  - An environment-variable flag alone may not shut AI off immediately (a redeploy can be required); a remote runtime flag would be needed for a real kill switch.
+  - Prompt injection, system-prompt and solution extraction; model output must never be rendered as raw HTML.
+  - Privacy: user messages go to an external provider; needs a `/privacy` page and no message logging.
+  - Bot protection (Turnstile / BotID) may add cost or a new third party.
+- **Decision (2026-12-15):** moved here from the plan. Revisit only after the mandatory modules and portfolio release.
+
+### Security Lab, CI/CD & Git Lab, Interview Mode — optional, later
+
+Scope as described in the original prompt. Not scheduled.
+
+## Security / supply chain
+
+- Enforce CSP (move from Report-Only) after verifying Sandpack in a real browser. _Effort: 2–4 h._
+- Remove `'unsafe-inline'` from `script-src` using nonces or hashes. _Effort: 4–8 h; needs dynamic rendering or hash generation._
+- Self-host Pyodide or add Subresource Integrity. _Effort: 3–5 h._
+- Test that fails when a secret or a non-`NEXT_PUBLIC_` env var appears in the client bundle. _Effort: 2–3 h._
+- OWASP ZAP baseline scan (passive) against the Vercel preview, non-blocking first. _Effort: 3–4 h._
+- gitleaks as a local pre-commit hook. Trade-off: catches secrets before they reach history, but adds a local tool install and slows commits; CI scan stays as the safety net. _Effort: 1 h._
+- Branch protection for `main` (to be set by the repository owner): require the CI, CodeQL and gitleaks checks, require pull requests, block force pushes and deletions.
+
+## Quality / existing issues found during the audit
+
+- Unused import `SandpackPreview` in `components/CodeRunner.tsx` (found in an older lint run; current `main` lints clean).
+- Sandpack "Try it" panels showed no console output and loaded no iframe in headless Chromium. Needs a manual check in a real browser to confirm the examples actually execute. _Effort: 1–2 h._
+- README says shadcn/ui is used but no shadcn dependency exists in `package.json`. Claim removed from README and CLAUDE.md in Phase 1a.
+- The home OG image shows a missing-glyph box instead of the check mark in the "available for hire" badge (default OG font lacks U+2713). Present before Phase 1a. _Effort: 0.5 h._
+- Accessibility checks only run in the dark theme; add light theme.
+- Windows line endings: with `core.autocrlf=true`, `npm run format:check` fails locally on every tracked file while CI (Linux) passes. A `.gitattributes` with `* text=auto eol=lf` would make it consistent. _Effort: 0.5 h._
+- Lighthouse and bundle-size baseline were not part of the code change (see Phase 1a report).

@@ -48,7 +48,7 @@ export const en: Messages = {
   },
   hero: {
     badge: "✓ available for hire",
-    title: "QA Automation Engineer",
+    title: "QA Tester",
     subtitle:
       "Playwright · API testing · CI/CD · AI/LLM security — each topic below is interactive: explanation, live code, and a quiz.",
     browseTopics: "Browse topics ↓",
@@ -85,7 +85,7 @@ export const en: Messages = {
   whyItMatters: "Why it matters",
   viewRelatedRepo: "View related repo →",
   footer: {
-    name: "Steve Rotrekl · QA Automation Engineer",
+    name: "Štěpán Rotrekl · QA Tester",
     build: "build: passing",
   },
   notFound: {

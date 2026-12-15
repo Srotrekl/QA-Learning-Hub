@@ -1,15 +1,15 @@
 # QA Learning Hub
 
-> Interactive QA automation portfolio - learn by doing, not just reading.
+> Interactive QA learning portfolio - learn by doing, not just reading.
 
 **Live:** [qa-learning-hub.vercel.app](https://qa-learning-hub.vercel.app)
 
 [![CI](https://github.com/Srotrekl/QA-Learning-Hub/actions/workflows/ci.yml/badge.svg)](https://github.com/Srotrekl/QA-Learning-Hub/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-A portfolio web app demonstrating QA automation skills through interactive topics: each topic has an explanation, live code examples, a runnable sandbox, and a quiz.
+A portfolio web app demonstrating QA skills through interactive topics: each topic has an explanation, live code examples, a runnable sandbox, and a quiz.
 
-**Built for recruiters and hiring managers** looking for QA Automation Engineers with hands-on Playwright, API testing, CI/CD, and AI/LLM security testing skills.
+**Built for recruiters and hiring managers** to show how I approach QA topics: Playwright, API testing, CI/CD, and AI/LLM security testing. I am a QA tester coming from automotive ECU testing; test automation is something I am learning on my own, not commercial experience.
 
 ## Why I built this
 
@@ -42,10 +42,11 @@ Dark mode is the default theme (GitHub-dark inspired); a light theme is also ava
 ## Stack
 
 - **Next.js 16** (App Router, SSG) + TypeScript
-- **Tailwind CSS v4** + shadcn/ui
+- **Tailwind CSS v4**
 - **Sandpack** - live JS/TS code runner in browser
 - **Pyodide** - live Python code runner in browser
 - **Framer Motion** - subtle animations
+- **Zod** - validation of untrusted browser data (localStorage)
 - **Vitest** + React Testing Library - component tests
 - **Playwright** + axe-core - E2E + accessibility
 
@@ -100,5 +101,5 @@ This is a self-study project built with AI assistance (Claude Code). I designed 
 
 ## Author
 
-Steve Rotrekl, QA Tester  
-[GitHub](https://github.com/Srotrekl) | [LinkedIn](https://linkedin.com/in/steve-rotrekl)
+Štěpán Rotrekl, QA Tester  
+[GitHub profile](https://github.com/Srotrekl) | [LinkedIn](https://www.linkedin.com/in/%C5%A1t%C4%9Bp%C3%A1n-rotrekl-41ba2b252)
