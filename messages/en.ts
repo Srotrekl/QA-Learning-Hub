@@ -1,6 +1,14 @@
 export type Messages = {
   nav: { about: string; github: string; labs: string };
-  labs: { heading: string; sqlTitle: string; sqlDescription: string; sqlMeta: string };
+  labs: {
+    heading: string;
+    sqlTitle: string;
+    sqlDescription: string;
+    sqlMeta: string;
+    bugTitle: string;
+    bugDescription: string;
+    bugMeta: string;
+  };
   hero: {
     badge: string;
     title: string;
@@ -54,6 +62,10 @@ export const en: Messages = {
     sqlDescription:
       "14 exercises on fictional bank data. Queries run in your browser, no server. (Exercise text is in Czech.)",
     sqlMeta: "SQL · hands-on",
+    bugTitle: "Bug Hunt",
+    bugDescription:
+      "Find deliberate bugs in a bank transfer form and write a bug report. Scored by fixed rules, no AI. (Exercise text is in Czech.)",
+    bugMeta: "Bug reporting · hands-on",
   },
   hero: {
     badge: "✓ available for hire",

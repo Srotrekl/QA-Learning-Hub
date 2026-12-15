@@ -8,7 +8,7 @@ export function NavLinks() {
   return (
     <>
       <Link
-        href="/labs/sql"
+        href="/labs"
         className="rounded-sm text-xs text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
       >
         {t.nav.labs}
