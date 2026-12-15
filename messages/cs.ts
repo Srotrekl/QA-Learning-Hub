@@ -4,6 +4,14 @@ export const cs: Messages = {
   nav: {
     about: "O mně",
     github: "GitHub",
+    labs: "Labs",
+  },
+  labs: {
+    heading: "Labs: procvičování",
+    sqlTitle: "SQL Lab",
+    sqlDescription:
+      "14 cvičení na smyšlených bankovních datech. Dotazy běží v prohlížeči, bez serveru.",
+    sqlMeta: "SQL · prakticky",
   },
   hero: {
     badge: "✓ hledám práci",
