@@ -15,7 +15,7 @@ test.describe("QA Hub smoke", () => {
   test("homepage loads with hero and topic cards", async ({ page }) => {
     await page.goto("/");
 
-    await expect(page.getByRole("heading", { name: /QA Automation Engineer/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /QA Tester/i })).toBeVisible();
     await expect(page.getByRole("link", { name: /Browse topics/i })).toBeVisible();
 
     // At least one topic card is present

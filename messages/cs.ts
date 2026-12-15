@@ -7,7 +7,7 @@ export const cs: Messages = {
   },
   hero: {
     badge: "✓ hledám práci",
-    title: "QA Automation Engineer",
+    title: "QA Tester",
     subtitle:
       "Playwright · API testování · CI/CD · bezpečnost AI/LLM — každé téma je interaktivní: vysvětlení, živý kód a kvíz.",
     browseTopics: "Procházet témata ↓",
@@ -44,7 +44,7 @@ export const cs: Messages = {
   whyItMatters: "Proč je to důležité",
   viewRelatedRepo: "Zobrazit repozitář →",
   footer: {
-    name: "Steve Rotrekl · QA Automation Engineer",
+    name: "Štěpán Rotrekl · QA Tester",
     build: "build: passing",
   },
   notFound: {

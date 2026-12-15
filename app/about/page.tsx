@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Steve Rotrekl — QA Automation Engineer specializing in Playwright, API testing, CI/CD, and AI/LLM security testing.",
+    "Štěpán Rotrekl — QA Tester learning test automation (Playwright, API testing, CI/CD) and AI/LLM security testing.",
 };
 
 export default function AboutPage() {
@@ -13,25 +13,24 @@ export default function AboutPage() {
 
       <div className="flex flex-col gap-6 text-sm leading-relaxed text-[var(--color-text-secondary)]">
         <p>
-          I&apos;m Steve Rotrekl, a QA Automation Engineer transitioning from automotive QA to
-          software testing. I work with Playwright, pytest, REST API testing, and GitHub Actions
-          CI/CD.
+          I&apos;m Štěpán Rotrekl, a QA tester with almost three years of experience testing
+          automotive ECU software, mostly manually. I am moving into software testing and teaching
+          myself Playwright, pytest, REST API testing, and GitHub Actions CI/CD. The automation work
+          shown here is self-study, not commercial experience.
         </p>
         <p>
-          What sets me apart: I also test{" "}
-          <span className="text-purple-400">AI and LLM systems</span> for security vulnerabilities —
-          prompt injection, PII leakage, jailbreaks — an area most QA engineers haven&apos;t touched
-          yet.
+          I am also learning to test <span className="text-purple-400">AI and LLM systems</span> for
+          security problems — prompt injection, PII leakage, jailbreaks.
         </p>
 
         <div className="flex flex-col gap-2 pt-2">
           <a
-            href="https://github.com/Srotrekl"
+            href="https://github.com/Srotrekl/QA-Learning-Hub"
             target="_blank"
             rel="noopener noreferrer"
             className="font-mono text-xs text-[var(--color-accent)] hover:underline"
           >
-            github.com/Srotrekl →
+            github.com/Srotrekl/QA-Learning-Hub →
           </a>
         </div>
       </div>

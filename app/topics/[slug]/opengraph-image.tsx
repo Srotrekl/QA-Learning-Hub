@@ -77,7 +77,7 @@ export default async function TopicOGImage({ params }: { params: Promise<{ slug:
           marginBottom: "44px",
         }}
       >
-        QA Automation Engineer
+        QA Tester
       </div>
 
       {/* Tags */}
@@ -99,7 +99,7 @@ export default async function TopicOGImage({ params }: { params: Promise<{ slug:
         ))}
       </div>
 
-      {/* Bottom right — Steve Rotrekl */}
+      {/* Bottom right — Štěpán Rotrekl */}
       <div
         style={{
           position: "absolute",
@@ -110,7 +110,7 @@ export default async function TopicOGImage({ params }: { params: Promise<{ slug:
           fontFamily: "monospace",
         }}
       >
-        Steve Rotrekl
+        Štěpán Rotrekl
       </div>
     </div>,
     { ...size }

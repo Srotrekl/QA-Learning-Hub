@@ -21,7 +21,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "QA Learning Hub | Steve Rotrekl",
+    default: "QA Learning Hub | Štěpán Rotrekl",
     template: "%s | QA Learning Hub",
   },
   description:
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
         url: "/opengraph-image.png",
         width: 1200,
         height: 630,
-        alt: "QA Learning Hub - Steve Rotrekl",
+        alt: "QA Learning Hub - Štěpán Rotrekl",
       },
     ],
   },
