@@ -23,6 +23,11 @@ Server-side `/api/ai` route giving progressive hints, bug-report feedback and in
 
 Scope as described in the original prompt. Not scheduled.
 
+## SQL Lab extensions
+
+- Subqueries (scalar, IN / NOT IN, EXISTS) as a follow-up exercise set. Deliberately left out of the first 14 exercises so that no exercise needs a concept taught later. The grader already accepts a NOT IN / NOT EXISTS solution for exercises 13 and 14, because it compares results, not query text. _Value: completes the learning outcomes list; effort: 4–6 h for 3–4 exercises plus tests._
+- More exercises on NULL handling, CASE and date functions. _Effort: 4–6 h._
+
 ## Security / supply chain
 
 - Enforce CSP (move from Report-Only) after verifying Sandpack in a real browser. _Effort: 2–4 h._

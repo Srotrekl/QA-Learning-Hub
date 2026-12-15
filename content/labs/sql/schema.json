@@ -1,0 +1,70 @@
+{
+  "tables": [
+    {
+      "name": "customers",
+      "description": "Klienti banky (smyšlená data).",
+      "columns": [
+        { "name": "id", "type": "INTEGER", "key": "PK", "description": "Identifikátor klienta." },
+        { "name": "name", "type": "TEXT", "description": "Jméno a příjmení." },
+        { "name": "city", "type": "TEXT", "description": "Město." },
+        { "name": "joined_at", "type": "TEXT", "description": "Datum registrace, ISO RRRR-MM-DD." }
+      ]
+    },
+    {
+      "name": "accounts",
+      "description": "Účty klientů. Klient může mít více účtů, nebo žádný.",
+      "columns": [
+        { "name": "id", "type": "INTEGER", "key": "PK", "description": "Identifikátor účtu." },
+        {
+          "name": "customer_id",
+          "type": "INTEGER",
+          "key": "FK",
+          "description": "Majitel účtu (customers.id)."
+        },
+        { "name": "account_number", "type": "TEXT", "description": "Smyšlené číslo účtu." },
+        {
+          "name": "account_type",
+          "type": "TEXT",
+          "description": "current = běžný účet, savings = spořicí účet."
+        },
+        { "name": "balance", "type": "INTEGER", "description": "Zůstatek v celých Kč." },
+        { "name": "opened_at", "type": "TEXT", "description": "Datum založení, ISO RRRR-MM-DD." }
+      ]
+    },
+    {
+      "name": "transactions",
+      "description": "Pohyby na účtech.",
+      "columns": [
+        { "name": "id", "type": "INTEGER", "key": "PK", "description": "Identifikátor transakce." },
+        {
+          "name": "account_id",
+          "type": "INTEGER",
+          "key": "FK",
+          "description": "Účet (accounts.id). Databáze vazbu nehlídá."
+        },
+        { "name": "booked_at", "type": "TEXT", "description": "Datum zaúčtování, ISO RRRR-MM-DD." },
+        {
+          "name": "amount",
+          "type": "INTEGER",
+          "description": "Částka v celých Kč, vždy kladná. Směr určuje sloupec type."
+        },
+        {
+          "name": "type",
+          "type": "TEXT",
+          "description": "deposit = vklad, payment = platba, withdrawal = výběr."
+        },
+        { "name": "note", "type": "TEXT", "description": "Poznámka, může být NULL." }
+      ]
+    }
+  ],
+  "relations": [
+    { "from": "accounts.customer_id", "to": "customers.id" },
+    { "from": "transactions.account_id", "to": "accounts.id" }
+  ],
+  "conventions": [
+    "Všechny částky a zůstatky jsou v celých korunách (Kč), vždy kladné.",
+    "Platba (payment), výběr (withdrawal) a vklad (deposit) se rozlišují sloupcem type, ne znaménkem částky.",
+    "Datumy jsou text ve formátu ISO RRRR-MM-DD, takže se dají porovnávat i řadit jako text.",
+    "Všechna data jsou smyšlená."
+  ]
+}
