@@ -301,7 +301,7 @@ for f in findings:
     },
   ],
 
-  relatedRepoUrl: "https://github.com/Srotrekl/llm-qa-playground",
+  relatedRepoUrl: "https://github.com/Srotrekl/llm_qa_playground",
 
   cs: {
     summary:

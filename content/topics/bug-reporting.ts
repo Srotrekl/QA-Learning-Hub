@@ -299,7 +299,7 @@ console.log("\\nKey insight: severity is technical; priority is a business decis
     },
   ],
 
-  relatedRepoUrl: "https://github.com/Srotrekl/qa-automation-showcase",
+  relatedRepoUrl: "https://github.com/Srotrekl/QA_automation_showcase",
 };
 
 export default topic;
