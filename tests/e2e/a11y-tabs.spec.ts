@@ -31,10 +31,7 @@ for (const viewport of [
           const tabId = await tab.getAttribute("id");
           await expect(page.locator(`[role="tabpanel"][aria-labelledby="${tabId}"]`)).toBeVisible();
           await settle(page);
-          const results = await new AxeBuilder({ page })
-            .withTags(["wcag2a", "wcag2aa"])
-            .exclude(".sp-syntax-comment")
-            .analyze();
+          const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
           expect(results.violations, `${slug} / ${name}`).toEqual([]);
         }
       });

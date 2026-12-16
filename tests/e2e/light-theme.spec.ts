@@ -39,15 +39,9 @@ async function openLight(page: Page, route: string) {
   await settle(page);
 }
 
-// Only known exception (docs/BACKLOG.md): Sandpack comment color #6e7681 on #161b22 has 3.76:1,
-// in both themes. Everything else, including the dark code blocks, is checked.
+// No exceptions: everything, including the dark code blocks, is checked.
 async function violations(page: Page) {
-  return (
-    await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa"])
-      .exclude(".sp-syntax-comment")
-      .analyze()
-  ).violations;
+  return (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze()).violations;
 }
 
 for (const viewport of VIEWPORTS) {
