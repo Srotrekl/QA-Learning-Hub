@@ -40,7 +40,15 @@ export default function OGImage() {
           marginBottom: "32px",
         }}
       >
-        <span style={{ color: "#00d4aa", fontSize: "18px" }}>&#10003;</span>
+        {/* A drawn dot: the default OG font has no check mark glyph (U+2713). */}
+        <div
+          style={{
+            width: "10px",
+            height: "10px",
+            borderRadius: "5px",
+            background: "#00d4aa",
+          }}
+        />
         <span style={{ color: "#00d4aa", fontSize: "16px", letterSpacing: "2px" }}>
           available for hire
         </span>
