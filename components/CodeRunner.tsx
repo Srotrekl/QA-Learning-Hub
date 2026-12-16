@@ -35,7 +35,7 @@ const qaDarkTheme = {
   },
   syntax: {
     plain: "#e6edf3",
-    comment: { color: "#6e7681", fontStyle: "italic" as const },
+    comment: { color: "#8b949e", fontStyle: "italic" as const },
     keyword: "#ff7b72",
     tag: "#7ee787",
     punctuation: "#8b949e",
