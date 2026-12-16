@@ -159,6 +159,32 @@ describe("duplicates and irrelevant cases", () => {
   });
 });
 
+describe("T3: more than 2 decimal places is a required class", () => {
+  const boundaries = [
+    v("0,99", "invalid"),
+    v("1,00", "valid"),
+    v("100000,00", "valid"),
+    v("100000,01", "invalid"),
+  ];
+  it("the four boundaries alone do not pass", () => {
+    const result = evaluateCases("T3", boundaries);
+    expect(result.passed).toBe(false);
+    expect(result.items.find((item) => item.id === "cls-decimals")).toMatchObject({
+      required: true,
+      covered: false,
+    });
+  });
+  it("1,005 covers the class and with the boundaries passes", () => {
+    expect(evaluateCases("T3", [...boundaries, v("1,005", "invalid")]).passed).toBe(true);
+  });
+  it("1,005 expected as valid is wrong and the explanation names the payment risk", () => {
+    const result = evaluateCases("T3", [v("1,005", "valid")]);
+    expect(result.cases[0].status).toBe("wrong");
+    expect(result.cases[0].reason).toMatch(/zaokrouhlit/);
+    expect(result.cases[0].reason).toMatch(/účetnictví/);
+  });
+});
+
 describe("T3 boundaries use the heller as the step", () => {
   it.each([
     ["0,99", "invalid", "bnd-99"],

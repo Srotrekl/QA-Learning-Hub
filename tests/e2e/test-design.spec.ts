@@ -123,8 +123,14 @@ test.describe("Test Design: journey (desktop)", () => {
     await expect(page.getByTestId("bug-hunt-link")).toHaveAttribute("data-found", "true");
     await expect(page.getByTestId("bug-hunt-link")).toContainText("BUG-01");
     await expect(page.getByTestId("td-explanation")).toContainText("nejmenší jednotka");
-    // the four boundaries also fall into the three required classes, so exercise 3 is passed
+    // the boundaries cover three classes, but not "more than 2 decimal places"
+    await expect(result(page)).toHaveAttribute("data-passed", "false");
+    await expect(result(page)).toContainText("Chybí: Víc než 2 desetinná místa");
+
+    await addValue(page, 5, "1,005", "invalid", "Částka v Kč");
+    await evaluate(page);
     await expect(result(page)).toHaveAttribute("data-passed", "true");
+    await expect(page.locator('[data-status="counted"]').nth(4)).toContainText("zaokrouhlit");
   });
 
   test("T3 does not touch the Bug Hunt progress", async ({ page }) => {

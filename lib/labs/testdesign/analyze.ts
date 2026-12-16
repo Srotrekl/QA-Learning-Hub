@@ -149,7 +149,7 @@ const AMOUNT_CLASS_ITEMS: ItemDef[] = [
     label: "Nad maximem (více než 100 000,00 Kč)",
     required: true,
   },
-  { id: "cls-decimals", group: "class", label: "Víc než 2 desetinná místa", required: false },
+  { id: "cls-decimals", group: "class", label: "Víc než 2 desetinná místa", required: true },
   { id: "cls-not-number", group: "class", label: "Nečíselný vstup (text)", required: false },
   { id: "cls-empty", group: "class", label: "Prázdné pole", required: false },
 ];
@@ -172,7 +172,7 @@ const AMOUNT_CLASS_ID = {
 const AMOUNT_REASON = {
   empty: MESSAGES.amountRequired,
   "not-number": `${MESSAGES.amountNotNumber} (mezery uvnitř ani jiné znaky než číslice a čárka/tečka formulář nepřijme).`,
-  decimals: MESSAGES.amountDecimals,
+  decimals: `${MESSAGES.amountDecimals}. U plateb je to důležité: platí se v haléřích, takže třetí desetinné místo by se muselo buď zaokrouhlit (částka se tiše změní a při opakování vzniká rozdíl v účetnictví), nebo oříznout (část peněz zmizí). Správně je takový vstup odmítnout, ne potichu upravit.`,
   "too-small": `${MESSAGES.amountMin}.`,
   "too-large": `${MESSAGES.amountMax}.`,
   valid: "Částka je v rozsahu 1,00 až 100 000,00 Kč včetně, tedy platná.",

@@ -55,7 +55,7 @@
       "hint": "Krok hraniční hodnoty určuje nejmenší jednotka částky. Zamysli se, jaká je to u koruny s haléři, a jak pravidlo zachází s dalšími desetinnými místy.",
       "explanation": [
         "Krok hraniční hodnoty určuje nejmenší jednotka. Věk se mění po celých letech, proto 17 a 18. Částka se mění po haléřích (0,01 Kč), proto jsou hranice 0,99 / 1,00 a 100 000,00 / 100 000,01. Hodnota 100 001 není nejbližší soused hranice: mezi 100 000,00 a 100 001,00 leží ještě 99 dalších platných zápisů částky.",
-        "Třída „víc než 2 desetinná místa“ je samostatná: 10,005 není mimo rozsah, ale má nepovolený zápis, proto formulář hlásí jinou chybu.",
+        "Třída „víc než 2 desetinná místa“ je povinná a samostatná: 1,005 není mimo rozsah, ale má nepovolený zápis, proto formulář hlásí jinou chybu. Hranice samy ji nepokryjí, protože všechny čtyři mají nejvýš 2 desetinná místa. U plateb je to důležité: třetí desetinné místo by se zaokrouhlilo (částka se potichu změní) nebo oříznulo (peníze zmizí), a v obou případech vznikne rozdíl v účetnictví. Správné chování je vstup odmítnout.",
         "Podle stejného pravidla se chová formulář v Bug Hunt. Díky hranici 100 000,00 by šlo odhalit BUG-01 (horní hranice se chybně odmítá)."
       ],
       "recommended": [
@@ -64,7 +64,7 @@
         "100000,00 → Platné",
         "100000,01 → Neplatné",
         "5000 → Platné (třída platných)",
-        "10,005 → Neplatné (3 desetinná místa)",
+        "1,005 → Neplatné (3 desetinná místa)",
         "abc → Neplatné",
         "prázdné pole → Neplatné"
       ]
