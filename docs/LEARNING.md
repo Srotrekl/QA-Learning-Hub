@@ -25,3 +25,11 @@ Kontrolní otázky po každé fázi. Odpovídej vlastními slovy, bez kopírová
 3. Proč má dobrý bug report přesně zadané hodnoty v krocích a odděleně očekávaný a skutečný výsledek? Co je špatně na reportu „Převod nefunguje“ a co by s ním musel udělat vývojář?
 4. Texty bug reportů se ukládají do localStorage a pak se znovu zobrazují na stránce. Proč se vykreslují jako obyčejný text, co by se stalo se zprávou `<img src=x onerror=...>`, kdyby se vložila jako HTML, a proč se při uložení kontroluje délka i celková velikost a při poškozených datech se vrací prázdný stav?
 5. Aplikace pozná nalezenou chybu tak, že zadaný vstup spustí přes stejnou logiku jako chybný formulář, a ne hledáním klíčových slov v textu. Jaké jsou výhody a nevýhody? A co rubrika záměrně neposuzuje a proč nelze tvrdit, že seznam chyb v takové veřejné aplikaci je utajený?
+
+## Fáze 3 — Test Design
+
+1. Věk 18 až 65: proč je „záporné číslo“ samostatná neplatná třída ekvivalence, i když je také pod 18? Čím se liší věk 10 od věku −5 z pohledu toho, co aplikace s hodnotou dělá?
+2. Částka je 1,00 až 100 000,00 Kč včetně a má nejvýše 2 desetinná místa. Jaké hodnoty zvolíš podle analýzy hraničních hodnot a proč je krok hranice 0,01 Kč, a ne 1 Kč? Proč nestačí otestovat 100 001?
+3. V rozhodovací tabulce slev (člen, objednávka od 1 000 Kč, kupón, strop 15 %) je 8 kombinací. Která kombinace je nejzajímavější a proč? Co se stane s testy, když zapomeneš na kombinaci, kde se uplatní všechna pravidla najednou?
+4. U stavů platby se testují neplatné přechody podle kategorií. Proč jsou v platebních systémech rizikové právě „přeskočení stavu“ a „odchod z koncového stavu“, a co by mohla taková chyba způsobit?
+5. Texty, které zadáš do případů (např. `<img src=x onerror=alert(1)>`), se ukládají do localStorage a znovu zobrazují. Proč se vykreslují jako text, proč se při čtení z úložiště kontroluje tvar (typ případu patřící k cvičení, délka, počet) a proč se při poškození začne s prázdným stavem? Proč se pravidlo pro částku nekopíruje, ale sdílí s formulářem v Bug Hunt?

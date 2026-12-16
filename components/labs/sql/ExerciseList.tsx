@@ -1,7 +1,7 @@
-import type { Exercise } from "@/lib/labs/sql/schemas";
+type ListItem = { id: string; order: number; title: string };
 
 type Props = {
-  exercises: Exercise[];
+  exercises: ListItem[];
   currentId: string;
   solved: ReadonlySet<string>;
   onSelect: (id: string) => void;

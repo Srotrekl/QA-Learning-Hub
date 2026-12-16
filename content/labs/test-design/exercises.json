@@ -1,0 +1,117 @@
+{
+  "exercises": [
+    {
+      "id": "T1",
+      "order": 1,
+      "title": "Věk pojištěnce: třídy ekvivalence",
+      "technique": "Třídy ekvivalence",
+      "rule": "Pojištění může uzavřít osoba ve věku 18 až 65 let včetně. Věk se zadává jako celé číslo. Cokoli jiného formulář odmítne.",
+      "task": "Navrhni testovací případy tak, aby pokryly všechny třídy ekvivalence vstupu. Z každé třídy stačí jeden zástupce. Hranice zatím neřeš, ty jsou ve cvičení 2. Prázdné pole zadáš jako případ s prázdným vstupem.",
+      "hint": "Rozděl všechny možné vstupy do skupin, které se podle pravidla chovají stejně. Přemýšlej i o tom, co kromě čísel uživatel zadat může, a o tom, jestli se všechny neplatné hodnoty chovají stejně.",
+      "explanation": [
+        "Třída ekvivalence je skupina vstupů, u kterých čekáš stejné chování. Stačí otestovat jednoho zástupce, další by nepřinesly nic nového.",
+        "Záporné číslo je samostatná neplatná třída, i když je také pod 18. Věk 10 je platná hodnota, jen nedostatečná. Věk −5 je nesmysl, hodnota, která v doméně věku neexistuje. Aplikace takový vstup často zpracuje jinou větví kódu a jinou hláškou, proto jeden zástupce nenahradí druhého.",
+        "17,5 je správná hodnota zapsaná jinak, než čekáme: je pod 18, ale hlavně není celé číslo. Počítá se do třídy „neceločíselné“ a nepokrývá hranici 17, protože hranice je konkrétní celé číslo.",
+        "Různé zápisy téže hodnoty (18, 18,0, +18, s mezerami kolem) se po normalizaci berou jako celé číslo 18 a patří do třídy platných."
+      ],
+      "recommended": [
+        "10 → Neplatné (pod 18)",
+        "40 → Platné",
+        "80 → Neplatné (nad 65)",
+        "-5 → Neplatné (záporné číslo)",
+        "17,5 → Neplatné (neceločíselné)",
+        "abc → Neplatné (nečíselný vstup)",
+        "prázdné pole → Neplatné"
+      ]
+    },
+    {
+      "id": "T2",
+      "order": 2,
+      "title": "Věk pojištěnce: hraniční hodnoty",
+      "technique": "Analýza hraničních hodnot",
+      "rule": "Stejné pravidlo jako ve cvičení 1: věk 18 až 65 let včetně, celé číslo. Obě hranice patří do platného rozsahu.",
+      "task": "Navrhni případy na hranicích platného rozsahu. U každé hranice otestuj poslední hodnotu na jedné straně a první hodnotu na druhé straně (dvouhodnotová analýza).",
+      "hint": "Hranice jsou dvě. U každé hledej nejbližší hodnotu uvnitř a nejbližší hodnotu vně. Krok mezi sousedními hodnotami určuje nejmenší jednotka věku.",
+      "explanation": [
+        "Chyby se rády schovávají na hranicích, typicky při záměně < za <= nebo > za >=. Proto se testují hodnoty těsně u hranice z obou stran.",
+        "Krok hraniční hodnoty určuje nejmenší jednotka. Věk se zadává v celých letech, takže krok je 1 rok: 17 a 18, 65 a 66.",
+        "Rozšířená (tříhodnotová) varianta přidává ještě hodnoty uvnitř rozsahu u každé hranice, tady 19 a 64. Je to bonus, nepovinný."
+      ],
+      "recommended": [
+        "17 → Neplatné",
+        "18 → Platné",
+        "65 → Platné",
+        "66 → Neplatné",
+        "bonus: 19 → Platné, 64 → Platné"
+      ]
+    },
+    {
+      "id": "T3",
+      "order": 3,
+      "title": "Limit převodu: třídy i hranice",
+      "technique": "Třídy ekvivalence + hraniční hodnoty",
+      "rule": "Částka převodu je číslo s nejvýše 2 desetinnými místy (desetinná čárka nebo tečka, bez mezer). Platná je částka od 1,00 Kč do 100 000,00 Kč, obě hranice včetně. Je to stejné pravidlo, jaké kontroluje formulář v Bug Hunt. Zůstatek na účtu v tomto cvičení neuvažuj.",
+      "task": "Pokryj třídy ekvivalence i hraniční hodnoty. Částky zapisuj přesně tak, jak by je napsal uživatel do formuláře.",
+      "hint": "Krok hraniční hodnoty určuje nejmenší jednotka částky. Zamysli se, jaká je to u koruny s haléři, a jak pravidlo zachází s dalšími desetinnými místy.",
+      "explanation": [
+        "Krok hraniční hodnoty určuje nejmenší jednotka. Věk se mění po celých letech, proto 17 a 18. Částka se mění po haléřích (0,01 Kč), proto jsou hranice 0,99 / 1,00 a 100 000,00 / 100 000,01. Hodnota 100 001 není nejbližší soused hranice: mezi 100 000,00 a 100 001,00 leží ještě 99 dalších platných zápisů částky.",
+        "Třída „víc než 2 desetinná místa“ je povinná a samostatná: 1,005 není mimo rozsah, ale má nepovolený zápis, proto formulář hlásí jinou chybu. Hranice samy ji nepokryjí, protože všechny čtyři mají nejvýš 2 desetinná místa. U plateb je to důležité: třetí desetinné místo by se zaokrouhlilo (částka se potichu změní) nebo oříznulo (peníze zmizí), a v obou případech vznikne rozdíl v účetnictví. Správné chování je vstup odmítnout.",
+        "Podle stejného pravidla se chová formulář v Bug Hunt. Díky hranici 100 000,00 by šlo odhalit BUG-01 (horní hranice se chybně odmítá)."
+      ],
+      "recommended": [
+        "0,99 → Neplatné",
+        "1,00 → Platné",
+        "100000,00 → Platné",
+        "100000,01 → Neplatné",
+        "5000 → Platné (třída platných)",
+        "1,005 → Neplatné (3 desetinná místa)",
+        "abc → Neplatné",
+        "prázdné pole → Neplatné"
+      ]
+    },
+    {
+      "id": "T4",
+      "order": 4,
+      "title": "Sleva v e-shopu: rozhodovací tabulka",
+      "technique": "Rozhodovací tabulka",
+      "rule": "Člen klubu má slevu 5 %. Objednávka od 1 000 Kč včetně má slevu 5 % (objednávka přesně 1 000 Kč slevu dostává). Slevový kupón dává 10 %. Slevy se sčítají, celková sleva ale nesmí překročit 15 %. Kupón lze uplatnit jen jednou, kupóny se nekombinují.",
+      "task": "Tři podmínky mají dohromady 8 kombinací. Přidej případ pro každou kombinaci a uveď očekávanou slevu.",
+      "hint": "Projdi kombinace systematicky, ať žádná nechybí. Dávej pozor na to, co se stane, když se uplatní všechna pravidla najednou.",
+      "explanation": [
+        "Rozhodovací tabulka vypíše všechny kombinace podmínek a pro každou očekávaný výsledek. Tři ano/ne podmínky dávají 2 × 2 × 2 = 8 kombinací.",
+        "Kombinace, kde se uplatní všechna pravidla, dává 5 + 5 + 10 = 20 %, ale platí strop 15 %. Test na strop je přesně to, co tabulka pomáhá nezapomenout.",
+        "Podmínka „objednávka od 1 000 Kč“ zahrnuje i objednávku přesně 1 000 Kč. V reálném testování by se k tabulce přidaly ještě hraniční hodnoty 999,99 a 1 000,00."
+      ],
+      "recommended": [
+        "ne / ne / ne → 0 %",
+        "ne / ne / ano → 10 %",
+        "ne / ano / ne → 5 %",
+        "ne / ano / ano → 15 %",
+        "ano / ne / ne → 5 %",
+        "ano / ne / ano → 15 %",
+        "ano / ano / ne → 10 %",
+        "ano / ano / ano → 15 % (strop, ne 20 %)"
+      ]
+    },
+    {
+      "id": "T5",
+      "order": 5,
+      "title": "Stav platby: stavový přechod",
+      "technique": "Testování stavových přechodů",
+      "rule": "Platba prochází stavy: vytvořena, autorizována, odeslána, zamítnuta, zrušena.\nPlatné přechody:\nvytvořena → autorizována\nvytvořena → zamítnuta\nvytvořena → zrušena\nautorizována → odeslána\nautorizována → zrušena\nOdeslaná, zamítnutá a zrušená platba jsou koncové stavy, z nich žádný přechod nevede.",
+      "task": "Pokryj všech 5 platných přechodů. K tomu přidej neplatné přechody ze dvou povinných kategorií: aspoň jedno přeskočení stavu a aspoň jeden odchod z koncového stavu. Všech 20 neplatných dvojic zkoušet nemusíš.",
+      "hint": "Nejdřív projdi platné přechody. Pak hledej neplatné, které jsou pro platební systém nejnebezpečnější: takové, které by obešly kontrolu, a takové, které by oživily už uzavřenou platbu.",
+      "explanation": [
+        "Přeskočení stavu (vytvořena → odeslána) obejde autorizaci. Platba by odešla bez souhlasu klienta a bez kontroly limitů nebo podvodů. Proto je to v platebních systémech riziková kategorie.",
+        "Odchod z koncového stavu (například odeslána → zrušena) je riziková kategorie, protože peníze už odešly. Chyba tady vede k dvojímu odeslání téže platby, ke stornu už odeslané platby a k rozdílům v účetnictví.",
+        "Z 5 × 5 = 25 dvojic stavů je 5 platných a 20 neplatných. Neplatné se vyplatí zkoušet podle kategorií rizika, ne všechny."
+      ],
+      "recommended": [
+        "všech 5 platných přechodů → Platné",
+        "vytvořena → odeslána → Neplatné (přeskočení autorizace)",
+        "odeslána → zrušena → Neplatné (z koncového stavu)",
+        "bonus: autorizována → vytvořena → Neplatné (návrat zpět)"
+      ]
+    }
+  ]
+}

@@ -34,6 +34,14 @@ Scope as described in the original prompt. Not scheduled.
 - More bugs per scenario (e.g. double submit, focus handling, keyboard behaviour). _Effort: 2–4 h._
 - The Bug Hunt UI is Czech only (like the SQL Lab). _Effort: 2–3 h._
 
+## Test Design extensions
+
+- Link the Test Design lab with the existing topic "Test Design Techniques" (`/topics/test-design`): the two have similar names, so a link in both directions would help. _Effort: 0.5 h._
+- Three-value boundary analysis as a required mode, pairwise testing and a cause-effect exercise. _Effort: 4–6 h._
+- Run the learner's cases against a deliberately buggy implementation of the rule ("would your set catch this mutant?"), like the BUG-01 link but for every exercise. _Effort: 4–6 h._
+- Export the learner's test cases as a Markdown table for a portfolio. _Effort: 1–2 h._
+- Test Design UI is Czech only (like the other labs). _Effort: 2–3 h._
+
 ## SQL Lab extensions
 
 - Subqueries (scalar, IN / NOT IN, EXISTS) as a follow-up exercise set. Deliberately left out of the first 14 exercises so that no exercise needs a concept taught later. The grader already accepts a NOT IN / NOT EXISTS solution for exercises 13 and 14, because it compares results, not query text. _Value: completes the learning outcomes list; effort: 4–6 h for 3–4 exercises plus tests._

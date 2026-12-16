@@ -8,6 +8,9 @@ export type Messages = {
     bugTitle: string;
     bugDescription: string;
     bugMeta: string;
+    testTitle: string;
+    testDescription: string;
+    testMeta: string;
   };
   hero: {
     badge: string;
@@ -66,6 +69,10 @@ export const en: Messages = {
     bugDescription:
       "Find deliberate bugs in a bank transfer form and write a bug report. Scored by fixed rules, no AI. (Exercise text is in Czech.)",
     bugMeta: "Bug reporting · hands-on",
+    testTitle: "Test Design",
+    testDescription:
+      "5 exercises on equivalence classes, boundary values, a decision table and state transitions. Scores the coverage of your cases. (Exercise text is in Czech.)",
+    testMeta: "Test design · hands-on",
   },
   hero: {
     badge: "✓ available for hire",

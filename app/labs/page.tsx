@@ -3,7 +3,7 @@ import { LabCards } from "@/components/LabsSection";
 
 export const metadata: Metadata = {
   title: "Labs",
-  description: "Interaktivní cvičení: SQL Lab a Bug Hunt.",
+  description: "Interaktivní cvičení: SQL Lab, Bug Hunt a Test Design.",
 };
 
 export default function LabsPage() {
