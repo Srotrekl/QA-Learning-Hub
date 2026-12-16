@@ -1,0 +1,14 @@
+# Normalise line endings: files are stored with LF in the repository and checked out with LF,
+# regardless of the platform (Windows with core.autocrlf=true no longer shows phantom changes).
+* text=auto eol=lf
+
+# Binary files must never be converted.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+*.pdf binary
