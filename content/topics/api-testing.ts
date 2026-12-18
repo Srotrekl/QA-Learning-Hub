@@ -9,7 +9,7 @@ const topic: Topic = {
     "REST API testing with pytest and requests: status codes, JSON schema validation, fixtures, parametrize, and negative test scenarios.",
   explanation: `## API Testing with pytest + requests
 
-API tests sit between unit tests and E2E tests in the testing pyramid. They exercise the full backend stack — routing, validation, business logic, database — without the overhead or flakiness of a browser. A well-written API test suite is usually the fastest way to build confidence in a backend service.
+API tests sit between unit tests and E2E tests in the testing pyramid. They exercise the full backend stack (routing, validation, business logic, database) without the overhead or flakiness of a browser. A well-written API test suite is usually the fastest way to build confidence in a backend service.
 
 ### Status code assertions
 
@@ -35,11 +35,11 @@ assert response.status_code == 200
 
 ### JSON schema validation
 
-Checking status codes alone is not enough — the response body might be structurally wrong. Two common approaches:
+Checking status codes alone is not enough. The response body might be structurally wrong. Two common approaches:
 
-**jsonschema** — validates against a JSON Schema dict. Good for quick contract checks.
+**jsonschema**: validates against a JSON Schema dict. Good for quick contract checks.
 
-**pydantic** — parse the response into a typed model. Raises \`ValidationError\` on mismatch. Preferred when you need to reuse the model elsewhere.
+**pydantic**: parse the response into a typed model. Raises \`ValidationError\` on mismatch. Preferred when you need to reuse the model elsewhere.
 
 \`\`\`python
 from pydantic import BaseModel
@@ -60,14 +60,14 @@ booking = Booking(**data)  # raises ValidationError if schema is wrong
 
 A complete test suite covers both:
 
-**Positive (happy path)** — valid input, correct credentials, expected response body.
+**Positive (happy path)**: valid input, correct credentials, expected response body.
 
-**Negative** — what the API must *not* do:
+**Negative**: what the API must *not* do:
 - Accept a request with a missing required field
 - Accept an expired or invalid auth token
 - Return 200 for a non-existent resource
 
-Negative tests catch the error-handling code that is rarely exercised in manual testing. When a negative test reveals that the API behaves incorrectly (e.g. returns 200 instead of 400 for invalid input), that is a documented defect — and capturing it explicitly is stronger QA work than silently skipping it.
+Negative tests catch the error-handling code that is rarely exercised in manual testing. When a negative test reveals that the API behaves incorrectly (e.g. returns 200 instead of 400 for invalid input), that is a documented defect: and capturing it explicitly is stronger QA work than silently skipping it.
 
 ---
 
@@ -95,15 +95,15 @@ def created_booking(auth_token):
     )
 \`\`\`
 
-- \`scope="session"\` — fixture runs once for the whole test session (expensive setup like auth)
-- \`scope="function"\` (default) — runs fresh for each test (isolated state)
-- \`yield\` — code after yield is teardown, guaranteed to run even if the test fails
+- \`scope="session"\`: fixture runs once for the whole test session (expensive setup like auth)
+- \`scope="function"\` (default): runs fresh for each test (isolated state)
+- \`yield\`: code after yield is teardown, guaranteed to run even if the test fails
 
 ---
 
 ### Parametrize for data-driven tests
 
-\`@pytest.mark.parametrize\` runs the same test logic with multiple inputs — essential for negative tests. When applied against an API that skips input validation (like restful-booker), this pattern immediately surfaces the gap as a documented defect — see the code example below for how \`xfail\` captures this without blocking CI.
+\`@pytest.mark.parametrize\` runs the same test logic with multiple inputs: essential for negative tests. When applied against an API that skips input validation (like restful-booker), this pattern immediately surfaces the gap as a documented defect: see the code example below for how \`xfail\` captures this without blocking CI.
 
 \`\`\`python
 INVALID_PAYLOADS = [
@@ -122,7 +122,7 @@ This produces three separate test cases with individual pass/fail results and cl
 `,
 
   whyItMatters:
-    "API tests are faster and more stable than E2E tests — no browser, no UI rendering, no flaky selectors. They test business logic directly and run in seconds rather than minutes. A broken endpoint shows up immediately, before it ever reaches the UI. Teams that invest in a solid API test suite ship faster because regressions are caught at the layer where they are cheapest to fix. For a QA engineer, being able to write pytest suites with schema validation, fixtures, and negative tests is one of the most transferable and in-demand skills across backend stacks.",
+    "API tests are faster and more stable than E2E tests. No browser, no UI rendering, no flaky selectors. They test business logic directly and run in seconds rather than minutes. A broken endpoint shows up immediately, before it ever reaches the UI. Teams that invest in a solid API test suite ship faster because regressions are caught at the layer where they are cheapest to fix. For a QA engineer, being able to write pytest suites with schema validation, fixtures, and negative tests is one of the most transferable and in-demand skills across backend stacks.",
 
   codeExamples: [
     {
@@ -130,7 +130,7 @@ This produces three separate test cases with individual pass/fail results and cl
       language: "ts",
       runnable: true,
       code: `// Simulate how an API test validates a response object.
-// Real tests use pytest + requests against a live API —
+// Real tests use pytest + requests against a live API,
 // here we demo the assertion logic in pure TypeScript.
 
 interface BookingDates {
@@ -295,7 +295,7 @@ INVALID_PAYLOADS = [
     reason=(
         "Known defect in restful-booker: API does not validate input and returns 200 "
         "for malformed payloads instead of 400/422 per REST convention. "
-        "Documented bug — xfail records the defect without blocking CI."
+        "Documented bug: xfail records the defect without blocking CI."
     ),
     strict=False,
 )
@@ -333,7 +333,7 @@ def test_delete_booking_without_auth_returns_403(created_booking_id: int):
 #
 # XFAIL = expected failure: the test documents a known API defect.
 # If restful-booker ever fixes input validation, these cases will become
-# XPASS — a signal to remove the xfail marker and promote them to passing tests.
+# XPASS: a signal to remove the xfail marker and promote them to passing tests.
 `,
     },
   ],
@@ -358,7 +358,7 @@ def test_delete_booking_without_auth_returns_403(created_booking_id: int):
       ],
       correctIndex: 1,
       explanation:
-        "With manual assertions you check one field at a time and can miss fields you forgot to assert. pydantic parses the entire response into a typed model — if any field is missing or has the wrong type, ValidationError tells you exactly what failed and where.",
+        "With manual assertions you check one field at a time and can miss fields you forgot to assert. pydantic parses the entire response into a typed model. If any field is missing or has the wrong type, ValidationError tells you exactly what failed and where.",
     },
     {
       question: "A pytest fixture with scope='session' runs:",
@@ -370,7 +370,7 @@ def test_delete_booking_without_auth_returns_403(created_booking_id: int):
       ],
       correctIndex: 2,
       explanation:
-        "scope='session' means the fixture is set up once when the first test that needs it runs, and torn down after the last test in the session. It is ideal for expensive operations like obtaining an auth token — you pay the cost once and share the result across all tests.",
+        "scope='session' means the fixture is set up once when the first test that needs it runs, and torn down after the last test in the session. It is ideal for expensive operations like obtaining an auth token. You pay the cost once and share the result across all tests.",
     },
     {
       question:
@@ -389,14 +389,14 @@ def test_delete_booking_without_auth_returns_403(created_booking_id: int):
       question:
         "An API returns 200 OK for a POST request with a completely empty body, where required fields are missing. What is the correct QA response?",
       options: [
-        "Accept it — if the server returns 200, the behaviour is by definition correct",
+        "Accept it: if the server returns 200, the behaviour is by definition correct",
         "Mark the test as skipped since the API is unpredictable",
         "Document it as a defect: per REST convention the API should return 400 or 422, and use pytest.mark.xfail to record the known failure without blocking CI",
-        "Delete the negative test — it only adds noise if it always fails",
+        "Delete the negative test. It only adds noise if it always fails",
       ],
       correctIndex: 2,
       explanation:
-        "A 200 response for invalid input is a bug — REST convention requires 400 Bad Request or 422 Unprocessable Entity when required fields are missing. pytest.mark.xfail is the right tool: it documents the defect in the test suite, keeps CI green, and will surface as XPASS if the API is ever fixed — prompting removal of the marker.",
+        "A 200 response for invalid input is a bug: REST convention requires 400 Bad Request or 422 Unprocessable Entity when required fields are missing. pytest.mark.xfail is the right tool: it documents the defect in the test suite, keeps CI green, and will surface as XPASS if the API is ever fixed: prompting removal of the marker.",
     },
   ],
 
@@ -407,7 +407,7 @@ def test_delete_booking_without_auth_returns_403(created_booking_id: int):
       "API testování s pytestem a requests: HTTP metody, JSON schema validace, autentizace, pozitivní a negativní testy.",
     explanation: `## API Testing (pytest + requests)
 
-API testování ověřuje HTTP rozhraní přímo — bez prohlížeče. Každý endpoint má definované vstupy, výstupy a chování při chybách.
+API testování ověřuje HTTP rozhraní přímo, bez prohlížeče. Každý endpoint má definované vstupy, výstupy a chování při chybách.
 
 ### Klíčové HTTP koncepty
 
@@ -421,23 +421,23 @@ Každá API odpověď obsahuje **status kód**, **hlavičky** a **tělo (JSON)**
 
 ### Pozitivní a negativní testy
 
-**Pozitivní test** — ověří, že správný vstup vrátí očekávaný výstup.
-**Negativní test** — ověří, že neplatný vstup vrátí chybu (ne 500, ne 200 s prázdnými daty).
+**Pozitivní test**: ověří, že správný vstup vrátí očekávaný výstup.
+**Negativní test**: ověří, že neplatný vstup vrátí chybu (ne 500, ne 200 s prázdnými daty).
 
 ### JSON Schema validace
 
-Validace struktury odpovědi — ne jen status kódu:
+Validace struktury odpovědi, ne jen status kódu:
 - Správné datové typy (string, number, boolean)
 - Povinná pole přítomna
 - Hodnoty v povoleném rozsahu
 
 ### Fixtures a parametrize
 
-**Fixtures** — znovupoužitelný setup (base URL, přihlašovací token, testovací data).
-**parametrize** — spuštění stejného testu s různými vstupními hodnotami bez duplikování kódu.
+**Fixtures**: znovupoužitelný setup (base URL, přihlašovací token, testovací data).
+**parametrize**: spuštění stejného testu s různými vstupními hodnotami bez duplikování kódu.
 `,
     whyItMatters:
-      "API testing je základ moderního QA — je rychlejší než E2E testy, méně křehký a pokrývá business logiku přímo. Ovládat pytest + requests a JSON schema validaci je klíčová dovednost pro API a backend role.",
+      "API testing je základ moderního QA: je rychlejší než E2E testy, méně křehký a pokrývá business logiku přímo. Ovládat pytest + requests a JSON schema validaci je klíčová dovednost pro API a backend role.",
     quiz: [
       {
         question: "Jaký HTTP status kód vrací API při úspěšném vytvoření nového zdroje (POST)?",
@@ -456,7 +456,7 @@ Validace struktury odpovědi — ne jen status kódu:
         ],
         correctIndex: 1,
         explanation:
-          "API musí správně zpracovat neplatné vstupy — vrátit 400 nebo 422 místo 500. Pokud API při neplatném vstupu vrátí 500, jde o bezpečnostní riziko a chybu v error handlingu.",
+          "API musí správně zpracovat neplatné vstupy: vrátit 400 nebo 422 místo 500. Pokud API při neplatném vstupu vrátí 500, jde o bezpečnostní riziko a chybu v error handlingu.",
       },
       {
         question: "Co validuje JSON Schema validace navíc oproti pouhé kontrole status kódu?",
@@ -468,7 +468,7 @@ Validace struktury odpovědi — ne jen status kódu:
         ],
         correctIndex: 1,
         explanation:
-          "Status kód 200 říká jen, že request uspěl — ale tělo může mít chybějící pole nebo špatné typy. JSON Schema validace zachytí tyto strukturální problémy dříve, než se projeví v UI nebo downstream systémech.",
+          "Status kód 200 říká jen, že request uspěl, ale tělo může mít chybějící pole nebo špatné typy. JSON Schema validace zachytí tyto strukturální problémy dříve, než se projeví v UI nebo downstream systémech.",
       },
       {
         question: "Jak slouží pytest fixtures v API testech?",
@@ -480,7 +480,7 @@ Validace struktury odpovědi — ne jen status kódu:
         ],
         correctIndex: 1,
         explanation:
-          "Fixtures v pytestem definují znovupoužitelný setup a teardown. Například fixture 'auth_token' se přihlásí jednou a vrátí token — test pak dostane token automaticky bez opakování login logiky.",
+          "Fixtures v pytestem definují znovupoužitelný setup a teardown. Například fixture 'auth_token' se přihlásí jednou a vrátí token: test pak dostane token automaticky bez opakování login logiky.",
       },
       {
         question: "K čemu slouží @pytest.mark.parametrize v API testech?",
@@ -492,7 +492,7 @@ Validace struktury odpovědi — ne jen status kódu:
         ],
         correctIndex: 1,
         explanation:
-          "parametrize eliminuje copy-paste testů. Jeden test se spustí pro každou kombinaci vstupů — například validní email, email bez @, prázdný string — a pytest automaticky pojmenuje každý případ.",
+          "parametrize eliminuje copy-paste testů. Jeden test se spustí pro každou kombinaci vstupů (například validní email, email bez @, prázdný string) a pytest automaticky pojmenuje každý případ.",
       },
     ],
   },

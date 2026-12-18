@@ -95,10 +95,10 @@ tests/test_example.py::test_delete_booking PASSED   [100%]
 
 ==================== 3 passed in 0.42s =====================`,
     bash: `$ # Run the command above in your terminal`,
-    yaml: `# This is a GitHub Actions workflow — paste into .github/workflows/ci.yml`,
+    yaml: `# This is a GitHub Actions workflow: paste into .github/workflows/ci.yml`,
   };
 
-  const output = simulatedOutput[example.language] ?? `# ${example.language} — run locally`;
+  const output = simulatedOutput[example.language] ?? `# ${example.language}: run locally`;
 
   return (
     <div className="flex flex-col gap-3">
@@ -138,7 +138,7 @@ tests/test_example.py::test_delete_booking PASSED   [100%]
       </div>
 
       <p className="text-xs text-[var(--color-text-muted)]">
-        Python/YAML/Bash examples run locally — browser execution not supported for this language.
+        Python/YAML/Bash examples run locally. Browser execution is not supported for this language.
       </p>
     </div>
   );

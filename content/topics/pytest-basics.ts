@@ -42,7 +42,7 @@ Mark tests with custom labels: \`@pytest.mark.slow\`, \`@pytest.mark.smoke\`. Ru
 Keep test files next to the code (\`tests/\` folder), use descriptive names (\`test_\` prefix), and keep each test focused on one behavior.
 `,
   whyItMatters:
-    "pytest is the default testing tool in Python QA stacks. Understanding fixtures, parametrize, and markers is the foundation for writing any Python test suite — API, UI, or otherwise.",
+    "pytest is the default testing tool in Python QA stacks. Understanding fixtures, parametrize, and markers is the foundation for writing any Python test suite: API, UI, or otherwise.",
   codeExamples: [
     {
       label: "Fixtures and parametrize",
@@ -72,7 +72,7 @@ def test_is_adult(age, expected):
       options: ["@pytest.setup", "@pytest.fixture", "@pytest.before_each", "@fixture"],
       correctIndex: 1,
       explanation:
-        "@pytest.fixture marks a function as a fixture. Any test that lists the fixture name as a parameter receives it automatically — pytest handles the injection.",
+        "@pytest.fixture marks a function as a fixture. Any test that lists the fixture name as a parameter receives it automatically: pytest handles the injection.",
     },
     {
       question: "How do you run the same test with multiple input values in pytest?",
@@ -84,7 +84,7 @@ def test_is_adult(age, expected):
       ],
       correctIndex: 2,
       explanation:
-        "@pytest.mark.parametrize generates separate test cases for each value set. Each case is reported individually — so if one fails, you see exactly which input caused the failure.",
+        "@pytest.mark.parametrize generates separate test cases for each value set. Each case is reported individually, so if one fails, you see exactly which input caused the failure.",
     },
     {
       question: "What does the 'yield' keyword in a fixture do?",
@@ -115,7 +115,7 @@ def test_is_adult(age, expected):
       options: [
         "Files must end with _spec.py",
         "Files must start or end with test_ or _test.py",
-        "Files can have any name — pytest finds tests by function name",
+        "Files can have any name: pytest finds tests by function name",
         "Files must be in a folder named tests/",
       ],
       correctIndex: 1,
@@ -143,7 +143,7 @@ def db_connection():
     conn.close()   # teardown po testu
 \`\`\`
 
-**Scope fixtures**: \`function\` (výchozí), \`class\`, \`module\`, \`session\` — ovlivňuje, jak často se fixture inicializuje.
+**Scope fixtures**: \`function\` (výchozí), \`class\`, \`module\`, \`session\`: ovlivňuje, jak často se fixture inicializuje.
 
 ### Parametrize
 
@@ -162,9 +162,9 @@ def test_email_validation(email, valid):
 ### Markery
 
 Označování a filtrování testů:
-- \`@pytest.mark.slow\` — přeskočit v rychlých bězích
-- \`@pytest.mark.smoke\` — jen kritická cesta
-- \`@pytest.mark.skip\` / \`@pytest.mark.xfail\` — known issues
+- \`@pytest.mark.slow\`: přeskočit v rychlých bězích
+- \`@pytest.mark.smoke\`: jen kritická cesta
+- \`@pytest.mark.skip\` / \`@pytest.mark.xfail\`: known issues
 
 ### Struktura projektu
 
@@ -177,7 +177,7 @@ pytest.ini          ← konfigurace, vlastní markery
 \`\`\`
 `,
     whyItMatters:
-      "pytest je průmyslový standard pro Python QA projekty. Ovládnutí fixtures, parametrize a markerů je základ pro API testování, integrační testy a CI pipeline — dovednosti hledané v každém QA inzerátu pro Python projekty.",
+      "pytest je průmyslový standard pro Python QA projekty. Ovládnutí fixtures, parametrize a markerů je základ pro API testování, integrační testy a CI pipeline: dovednosti hledané v každém QA inzerátu pro Python projekty.",
     quiz: [
       {
         question: "Co je pytest fixture?",
@@ -189,7 +189,7 @@ pytest.ini          ← konfigurace, vlastní markery
         ],
         correctIndex: 1,
         explanation:
-          "Fixture je funkce dekorovaná @pytest.fixture, která poskytuje data nebo prostředí testu. yield umožňuje teardown po dokončení testu — pytest garantuje spuštění teardown i při selhání.",
+          "Fixture je funkce dekorovaná @pytest.fixture, která poskytuje data nebo prostředí testu. yield umožňuje teardown po dokončení testu: pytest garantuje spuštění teardown i při selhání.",
       },
       {
         question: "Jaký je scope 'session' u pytest fixtures?",
@@ -201,7 +201,7 @@ pytest.ini          ← konfigurace, vlastní markery
         ],
         correctIndex: 1,
         explanation:
-          "scope='session' znamená, že fixture se vytvoří jednou a sdílí se napříč celým testovacím sezením. Ideální pro drahé operace jako připojení k databázi nebo auth token — vytvoří se jednou, teardown proběhne na konci.",
+          "scope='session' znamená, že fixture se vytvoří jednou a sdílí se napříč celým testovacím sezením. Ideální pro drahé operace jako připojení k databázi nebo auth token: vytvoří se jednou, teardown proběhne na konci.",
       },
       {
         question: "K čemu slouží soubor conftest.py?",
@@ -231,8 +231,8 @@ pytest.ini          ← konfigurace, vlastní markery
         question: "Co dělá @pytest.mark.xfail?",
         options: [
           "Přeskočí test a nezapočítá ho do výsledků",
-          "Označí test jako očekávaně selhávající — pokud selže, pytest ho reportuje jako xfail (ne failure)",
-          "Označí test jako kritický — přeruší suite při selhání",
+          "Označí test jako očekávaně selhávající: pokud selže, pytest ho reportuje jako xfail (ne failure)",
+          "Označí test jako kritický: přeruší suite při selhání",
           "Spustí test paralelně s ostatními",
         ],
         correctIndex: 1,

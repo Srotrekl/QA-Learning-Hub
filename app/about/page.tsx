@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Štěpán Rotrekl — QA Tester learning test automation (Playwright, API testing, CI/CD) and AI/LLM security testing.",
+    "Štěpán Rotrekl, QA Tester learning test automation (Playwright, API testing, CI/CD) and AI/LLM security testing.",
 };
 
 export default function AboutPage() {
@@ -21,7 +21,7 @@ export default function AboutPage() {
         <p>
           I am also learning to test{" "}
           <span className="light:text-purple-700 text-purple-400">AI and LLM systems</span> for
-          security problems — prompt injection, PII leakage, jailbreaks.
+          security problems: prompt injection, PII leakage, jailbreaks.
         </p>
 
         <div className="flex flex-col gap-2 pt-2">

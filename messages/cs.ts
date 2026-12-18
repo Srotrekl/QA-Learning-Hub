@@ -25,12 +25,12 @@ export const cs: Messages = {
     badge: "✓ hledám práci",
     title: "QA Tester",
     subtitle:
-      "Playwright · API testování · CI/CD · bezpečnost AI/LLM — každé téma je interaktivní: vysvětlení, živý kód a kvíz.",
+      "Playwright · API testování · CI/CD · bezpečnost AI/LLM. Každé téma níže je interaktivní: vysvětlení, živý kód a kvíz.",
     browseTopics: "Procházet témata ↓",
     githubCv: "GitHub / CV →",
   },
   topics: {
-    heading: (count: number) => `Témata — ${count} dostupných`,
+    heading: (count: number) => `Témata: ${count} dostupných`,
   },
   tabs: {
     explanation: "Vysvětlení",
@@ -53,8 +53,8 @@ export const cs: Messages = {
     next: "Další →",
     seeResults: "Zobrazit výsledky →",
     tryAgain: "Zkusit znovu",
-    allCorrect: "Vše správně — výborně.",
-    noneCorrect: "Žádná správná odpověď — zkus to znovu.",
+    allCorrect: "Vše správně. Výborně.",
+    noneCorrect: "Žádná správná odpověď. Zkus to znovu.",
     toReview: (n: number) => `${n} k procvičení.`,
   },
   whyItMatters: "Proč je to důležité",

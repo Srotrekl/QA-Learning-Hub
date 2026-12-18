@@ -48,7 +48,7 @@ function VerdictSelect({
       onChange={(event) => onChange(event.target.value as "" | "valid" | "invalid")}
       className={control}
     >
-      <option value="">— vyber —</option>
+      <option value="">Vyber</option>
       <option value="valid">Platné (přijmout)</option>
       <option value="invalid">Neplatné (odmítnout)</option>
     </select>
@@ -135,7 +135,7 @@ export function CaseEditor({ kind, cases, onChange, inputLabel }: Props) {
                       }
                       className={control}
                     >
-                      <option value="">— sleva —</option>
+                      <option value="">Sleva</option>
                       {["0", "5", "10", "15", "20"].map((percent) => (
                         <option key={percent} value={percent}>
                           {percent} %
