@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import type { Topic } from "@/lib/types";
 import { Quiz } from "@/components/Quiz";
 import { CodeRunner } from "@/components/CodeRunner";
+import { SimpleMarkdown } from "@/components/SimpleMarkdown";
 import { useT, useTopicLang } from "@/lib/i18n";
 
 interface TopicTabsProps {
@@ -12,81 +13,6 @@ interface TopicTabsProps {
 }
 
 type TabId = "explanation" | "code" | "try" | "quiz";
-
-// ─── Markdown renderer (no external dep — handle headings, bold, inline code, lists) ──
-function SimpleMarkdown({ content }: { content: string }) {
-  const lines = content.split("\n");
-
-  return (
-    <div className="flex flex-col gap-2">
-      {lines.map((line, i) => {
-        if (line.startsWith("### ")) {
-          return (
-            <h3
-              key={i}
-              className="mt-4 text-sm font-semibold text-[var(--color-text-primary)] first:mt-0"
-            >
-              {line.slice(4)}
-            </h3>
-          );
-        }
-        if (line.startsWith("## ")) {
-          return (
-            <h2 key={i} className="mt-2 text-base font-bold text-[var(--color-text-primary)]">
-              {line.slice(3)}
-            </h2>
-          );
-        }
-        if (line.startsWith("- ")) {
-          return (
-            <ul key={i} className="ml-4 list-disc">
-              <li className="text-sm leading-relaxed text-[var(--color-text-secondary)]">
-                <InlineMarkdown text={line.slice(2)} />
-              </li>
-            </ul>
-          );
-        }
-        if (line.trim() === "") {
-          return <div key={i} className="h-1" />;
-        }
-        return (
-          <p key={i} className="text-sm leading-relaxed text-[var(--color-text-secondary)]">
-            <InlineMarkdown text={line} />
-          </p>
-        );
-      })}
-    </div>
-  );
-}
-
-function InlineMarkdown({ text }: { text: string }) {
-  // Handle **bold** and `code`
-  const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
-  return (
-    <>
-      {parts.map((part, i) => {
-        if (part.startsWith("**") && part.endsWith("**")) {
-          return (
-            <strong key={i} className="font-semibold text-[var(--color-text-primary)]">
-              {part.slice(2, -2)}
-            </strong>
-          );
-        }
-        if (part.startsWith("`") && part.endsWith("`")) {
-          return (
-            <code
-              key={i}
-              className="rounded bg-[var(--color-bg-elevated)] px-1 py-0.5 font-mono text-xs text-[var(--color-accent)]"
-            >
-              {part.slice(1, -1)}
-            </code>
-          );
-        }
-        return <span key={i}>{part}</span>;
-      })}
-    </>
-  );
-}
 
 // ─── Copy button ───────────────────────────────────────────────────────────────
 function CopyButton({ text }: { text: string }) {
