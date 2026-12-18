@@ -8,15 +8,15 @@ export const cs: Messages = {
   },
   labs: {
     heading: "Labs: procvičování",
+    note: "Hodnocení podle pevných pravidel, bez AI.",
     sqlTitle: "SQL Lab",
     sqlDescription:
       "14 cvičení na smyšlených bankovních datech. Dotazy běží v prohlížeči, bez serveru.",
     sqlMeta: "SQL · prakticky",
     bugTitle: "Bug Hunt",
-    bugDescription:
-      "Najdi záměrné chyby ve formuláři bankovního převodu a napiš bug report. Hodnocení podle pevných pravidel, bez AI.",
+    bugDescription: "Najdi záměrné chyby ve formuláři bankovního převodu a napiš bug report.",
     bugMeta: "Bug reporting · prakticky",
-    testTitle: "Test Design",
+    testTitle: "Test Design Lab",
     testDescription:
       "5 cvičení na třídy ekvivalence, hraniční hodnoty, rozhodovací tabulku a stavové přechody. Vyhodnocuje se pokrytí tvých případů.",
     testMeta: "Návrh testů · prakticky",

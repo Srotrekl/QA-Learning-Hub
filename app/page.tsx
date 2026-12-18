@@ -18,13 +18,14 @@ export default async function HomePage() {
         <AnimatedHero />
       </section>
 
+      {/* Labs first: visible in the first screen */}
+      <LabsSection />
+
       {/* Topics grid */}
-      <section id="topics" aria-labelledby="topics-heading" className="mt-8">
+      <section id="topics" aria-labelledby="topics-heading" className="mt-12">
         <TopicsSectionHeading count={topics.length} />
         <AnimatedTopicGrid topics={sorted} />
       </section>
-
-      <LabsSection />
     </>
   );
 }

@@ -2,6 +2,7 @@ export type Messages = {
   nav: { about: string; github: string; labs: string };
   labs: {
     heading: string;
+    note: string;
     sqlTitle: string;
     sqlDescription: string;
     sqlMeta: string;
@@ -61,15 +62,16 @@ export const en: Messages = {
   },
   labs: {
     heading: "Labs: practice",
+    note: "Scoring uses fixed rules, no AI.",
     sqlTitle: "SQL Lab",
     sqlDescription:
       "14 exercises on fictional bank data. Queries run in your browser, no server. (Exercise text is in Czech.)",
     sqlMeta: "SQL · hands-on",
     bugTitle: "Bug Hunt",
     bugDescription:
-      "Find deliberate bugs in a bank transfer form and write a bug report. Scored by fixed rules, no AI. (Exercise text is in Czech.)",
+      "Find deliberate bugs in a bank transfer form and write a bug report. (Exercise text is in Czech.)",
     bugMeta: "Bug reporting · hands-on",
-    testTitle: "Test Design",
+    testTitle: "Test Design Lab",
     testDescription:
       "5 exercises on equivalence classes, boundary values, a decision table and state transitions. Scores the coverage of your cases. (Exercise text is in Czech.)",
     testMeta: "Test design · hands-on",
