@@ -200,7 +200,7 @@ export function Quiz({ questions, slug }: QuizProps) {
         >
           <span className="font-mono text-xs font-semibold">
             {selectedIndex === q.correctIndex ? t.quiz.correct : t.quiz.incorrect}
-            {" — "}
+            {": "}
           </span>
           {q.explanation}
         </div>

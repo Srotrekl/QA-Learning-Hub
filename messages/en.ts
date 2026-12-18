@@ -80,12 +80,12 @@ export const en: Messages = {
     badge: "✓ available for hire",
     title: "QA Tester",
     subtitle:
-      "Playwright · API testing · CI/CD · AI/LLM security — each topic below is interactive: explanation, live code, and a quiz.",
+      "Playwright · API testing · CI/CD · AI/LLM security. Each topic below is interactive: explanation, live code, and a quiz.",
     browseTopics: "Browse topics ↓",
     githubCv: "GitHub / CV →",
   },
   topics: {
-    heading: (count: number) => `Topics — ${count} available`,
+    heading: (count: number) => `Topics: ${count} available`,
   },
   tabs: {
     explanation: "Explanation",
@@ -108,8 +108,8 @@ export const en: Messages = {
     next: "Next →",
     seeResults: "See results →",
     tryAgain: "Try again",
-    allCorrect: "All correct — nice work.",
-    noneCorrect: "No correct answers — give it another go.",
+    allCorrect: "All correct. Nice work.",
+    noneCorrect: "No correct answers. Give it another go.",
     toReview: (n: number) => `${n} to review.`,
   },
   whyItMatters: "Why it matters",

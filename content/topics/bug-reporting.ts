@@ -10,49 +10,49 @@ const topic: Topic = {
 
   explanation: `## Bug Reporting & Triage
 
-A bug that cannot be understood cannot be fixed. Clear, complete bug reports are the primary communication channel between QA and development — and the quality of that channel directly affects how quickly defects get resolved.
+A bug that cannot be understood cannot be fixed. Clear, complete bug reports are the primary communication channel between QA and development, and the quality of that channel directly affects how quickly defects get resolved.
 
 ### Anatomy of a Good Bug Report
 
 Every bug report needs six components:
 
-**Title** — one sentence, specific enough to distinguish this bug from all others. Include the affected feature, the action, and the symptom.
+**Title**: one sentence, specific enough to distinguish this bug from all others. Include the affected feature, the action, and the symptom.
 
 | Bad title | Good title |
 |-----------|-----------|
 | "Login broken" | "Login button unresponsive after entering invalid password on Chrome 124 / Windows 11" |
 | "Error on checkout" | "Order total displays £0.00 after applying discount code SAVE10 on cart >£200" |
 
-**Steps to reproduce** — numbered, atomic, starting from a known state. Every step should be a single action. If a tester cannot follow the steps and reach the same failure, the report is unusable.
+**Steps to reproduce**: numbered, atomic, starting from a known state. Every step should be a single action. If a tester cannot follow the steps and reach the same failure, the report is unusable.
 
 1. Navigate to https://example.com/login
 2. Enter email: test@example.com
 3. Enter password: wrongpassword123
 4. Click "Sign in"
-5. Observe: button becomes unresponsive — no error message, no page change
+5. Observe: button becomes unresponsive. No error message, no page change
 
-**Expected result** — what the spec, design, or common sense says should happen.
-**Actual result** — what actually happened. These two fields must be specific and distinct; "it doesn't work" is neither.
+**Expected result**: what the spec, design, or common sense says should happen.
+**Actual result**: what actually happened. These two fields must be specific and distinct; "it doesn't work" is neither.
 
-**Environment** — browser, OS, device, app version, test data used. A bug that only reproduces on Safari 17 / iOS 17 is invisible to a developer testing on Chrome / macOS unless the environment is documented.
+**Environment**: browser, OS, device, app version, test data used. A bug that only reproduces on Safari 17 / iOS 17 is invisible to a developer testing on Chrome / macOS unless the environment is documented.
 
-**Evidence** — screenshot, video, network HAR file, console log. A screenshot showing the broken state is worth three paragraphs of description.
+**Evidence**: screenshot, video, network HAR file, console log. A screenshot showing the broken state is worth three paragraphs of description.
 
 ---
 
 ### Severity vs Priority
 
-These are different axes. Conflating them is the most common mistake in bug triage — and a classic interview question.
+These are different axes. Conflating them is the most common mistake in bug triage, and a classic interview question.
 
-**Severity** — how badly the bug damages the system's functionality.
-**Priority** — how urgently the bug needs to be fixed relative to other work.
+**Severity**: how badly the bug damages the system's functionality.
+**Priority**: how urgently the bug needs to be fixed relative to other work.
 
 Production systems typically use four severity levels (critical / high / medium / low). The matrix below illustrates the principle using two axes:
 
 | | High priority | Low priority |
 |---|---|---|
-| **High severity** | Login crash on all browsers — blocks all users, fix immediately | Crash in a rarely-used admin export feature — severe but affects few users |
-| **Low severity** | Typo in the company name on the homepage — cosmetically minor but visible to every visitor | Misaligned icon in a settings panel used by <1% of users |
+| **High severity** | Login crash on all browsers: blocks all users, fix immediately | Crash in a rarely-used admin export feature: severe but affects few users |
+| **Low severity** | Typo in the company name on the homepage: cosmetically minor but visible to every visitor | Misaligned icon in a settings panel used by <1% of users |
 
 The four quadrants matter because priority is a business decision, not a technical one. A cosmetic defect on the marketing homepage (low severity) can be higher priority than a crash in a legacy admin tool (high severity) because the homepage is seen by thousands of potential customers every hour.
 
@@ -87,10 +87,10 @@ Before filing a bug, attempt to reproduce it at least three times. Classify it:
 | Class | Meaning | What to do |
 |-------|---------|-----------|
 | Always reproducible | Fails every time with the same steps | File immediately with full steps |
-| Intermittent | Fails sometimes — timing, load, or race condition | File with reproduction rate (e.g. "3/10 attempts"), include any patterns observed |
+| Intermittent | Fails sometimes: timing, load, or race condition | File with reproduction rate (e.g. "3/10 attempts"), include any patterns observed |
 | Not reproducible | Cannot reproduce after multiple attempts | Investigate environment differences; file as "not reproducible" with evidence of the original failure |
 
-Intermittent bugs are harder to fix than consistent ones, but harder to dismiss than "cannot reproduce." Document your reproduction rate — it gives developers a signal about where to look.
+Intermittent bugs are harder to fix than consistent ones, but harder to dismiss than "cannot reproduce." Document your reproduction rate. It gives developers a signal about where to look.
 
 ---
 
@@ -101,15 +101,15 @@ Intermittent bugs are harder to fix than consistent ones, but harder to dismiss 
 - **No expected result**: the developer doesn't know what correct behaviour looks like
 - **No environment**: the bug might be platform-specific and the developer tests on a different setup
 - **No evidence**: a screenshot takes 5 seconds and saves 20 minutes of back-and-forth
-- **Multiple bugs in one report**: makes tracking, prioritisation, and resolution impossible — one bug, one report
+- **Multiple bugs in one report**: makes tracking, prioritisation, and resolution impossible: one bug, one report
 `,
 
   whyItMatters:
-    "Bug reporting is the most frequent deliverable a QA engineer produces. Every day, every sprint. A developer who receives a vague, incomplete report will spend time asking clarifying questions, attempting to reproduce on the wrong environment, or guessing at expected behaviour — all of which delay the fix. Severity vs priority is asked in virtually every QA interview because it tests whether a candidate understands that QA does not operate in isolation. Priority is a product decision that weighs user impact, business visibility, and sprint capacity. Knowing the difference — and being able to give concrete examples — signals that you can participate in triage discussions, not just file tickets. A QA engineer who writes clear, reproducible, well-evidenced bug reports builds trust with the development team and becomes a force multiplier. One who files 'it's broken' tickets becomes noise.",
+    "Bug reporting is the most frequent deliverable a QA engineer produces. Every day, every sprint. A developer who receives a vague, incomplete report will spend time asking clarifying questions, attempting to reproduce on the wrong environment, or guessing at expected behaviour: all of which delay the fix. Severity vs priority is asked in virtually every QA interview because it tests whether a candidate understands that QA does not operate in isolation. Priority is a product decision that weighs user impact, business visibility, and sprint capacity. Knowing the difference (and being able to give concrete examples) signals that you can participate in triage discussions, not just file tickets. A QA engineer who writes clear, reproducible, well-evidenced bug reports builds trust with the development team and becomes a force multiplier. One who files 'it's broken' tickets becomes noise.",
 
   codeExamples: [
     {
-      label: "Bad vs good bug report — before/after comparison (read-only)",
+      label: "Bad vs good bug report: before/after comparison (read-only)",
       language: "ts",
       runnable: false,
       code: `// ❌ BAD BUG REPORT
@@ -123,7 +123,7 @@ Intermittent bugs are harder to fix than consistent ones, but harder to dismiss 
 //
 // Problems: vague title, no starting state, no specific steps,
 // expected/actual are meaningless, no environment, no evidence.
-// A developer cannot reproduce this — it will sit in the backlog.
+// A developer cannot reproduce this: it will sit in the backlog.
 
 // ─────────────────────────────────────────────────────────────────
 
@@ -132,8 +132,8 @@ Intermittent bugs are harder to fix than consistent ones, but harder to dismiss 
 // Title: Order total shows £0.00 after applying discount code SAVE10
 //        on cart subtotal >£200 (Chrome 124 / Windows 11)
 //
-// Severity: High — incorrect price displayed at checkout
-// Priority: High — affects all users with qualifying carts
+// Severity: High: incorrect price displayed at checkout
+// Priority: High: affects all users with qualifying carts
 //
 // Steps to reproduce:
 //   1. Log in as test@example.com (password: Test1234!)
@@ -142,8 +142,8 @@ Intermittent bugs are harder to fix than consistent ones, but harder to dismiss 
 //   4. Enter discount code: SAVE10
 //   5. Click "Apply"
 //
-// Expected: 10% discount applied — total displays £224.99
-// Actual:   Total displays £0.00 — user could complete a free order
+// Expected: 10% discount applied: total displays £224.99
+// Actual:   Total displays £0.00: user could complete a free order
 //
 // Environment: Chrome 124.0.6367.82 / Windows 11 22H2 / Staging v2.4.1
 // Evidence: [screenshot attached] [HAR showing /api/discount response]
@@ -238,12 +238,12 @@ console.log("\\nKey insight: severity is technical; priority is a business decis
       options: [
         "The homepage typo is low severity and should be low priority because it does not affect functionality",
         "The admin crash is high severity but may have lower priority than the homepage typo, because the typo affects every visitor on a high-visibility page",
-        "Severity and priority are the same thing — a high-severity bug is always high priority",
+        "Severity and priority are the same thing: a high-severity bug is always high priority",
         "The admin crash should always be fixed first because crashes are always P1",
       ],
       correctIndex: 1,
       explanation:
-        "Severity measures functional damage (the crash is more severe). Priority is a business decision — the typo affects every visitor on the homepage every hour, giving it higher urgency despite lower technical severity. This is the classic example of low severity / high priority vs high severity / low priority.",
+        "Severity measures functional damage (the crash is more severe). Priority is a business decision. The typo affects every visitor on the homepage every hour, giving it higher urgency despite lower technical severity. This is the classic example of low severity / high priority vs high severity / low priority.",
     },
     {
       question:
@@ -256,7 +256,7 @@ console.log("\\nKey insight: severity is technical; priority is a business decis
       ],
       correctIndex: 2,
       explanation:
-        '"Clicked login" is not reproducible — it starts from an unknown state, omits credentials, and gives no detail about which action triggered the failure. Without specific, numbered steps from a known starting point, a developer cannot reproduce the bug, making the report useless regardless of what other information is present.',
+        '"Clicked login" is not reproducible. It starts from an unknown state, omits credentials, and gives no detail about which action triggered the failure. Without specific, numbered steps from a known starting point, a developer cannot reproduce the bug, making the report useless regardless of what other information is present.',
     },
     {
       question:
@@ -275,7 +275,7 @@ console.log("\\nKey insight: severity is technical; priority is a business decis
       question:
         "You observe a failure during exploratory testing but cannot reproduce it after five more attempts. What should you do?",
       options: [
-        "Discard it — if it cannot be reproduced it is not a bug",
+        "Discard it: if it cannot be reproduced it is not a bug",
         'File a bug report immediately with "steps: unknown"',
         "File a bug report marked as intermittent, document your reproduction rate (0/5 follow-up attempts), include any evidence from the original occurrence, and note any conditions that might be relevant",
         "Wait until the bug reproduces consistently before reporting it",
@@ -288,14 +288,14 @@ console.log("\\nKey insight: severity is technical; priority is a business decis
       question:
         "A bug report contains two separate issues: a form field that accepts invalid email addresses, AND a button that displays with incorrect styling. How should these be filed?",
       options: [
-        "In a single report — they are both on the same form so they are related",
-        "As two separate reports — one bug per report, regardless of location",
+        "In a single report. They are both on the same form so they are related",
+        "As two separate reports. One bug per report, regardless of location",
         "Only file the more severe issue; minor issues can be noted in comments",
         "Combine them if they share the same severity rating",
       ],
       correctIndex: 1,
       explanation:
-        'One bug, one report is a core principle. Two issues in one report cannot be independently prioritised, assigned to different developers, tracked separately through the lifecycle, or closed at different times. Combining them creates a report that is "closed" when only one issue is fixed — hiding the unresolved second issue.',
+        'One bug, one report is a core principle. Two issues in one report cannot be independently prioritised, assigned to different developers, tracked separately through the lifecycle, or closed at different times. Combining them creates a report that is "closed" when only one issue is fixed: hiding the unresolved second issue.',
     },
   ],
 
