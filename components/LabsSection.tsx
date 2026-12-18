@@ -30,17 +30,22 @@ export function LabCards() {
     },
   ];
   return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {labs.map((lab) => (
-        <Link key={lab.href} href={lab.href} className={cardClass}>
-          <span className="font-mono text-xs text-[var(--color-accent)]">{lab.meta}</span>
-          <span className="text-base font-semibold text-[var(--color-text-primary)]">
-            {lab.title}
-          </span>
-          <span className="text-sm text-[var(--color-text-secondary)]">{lab.text}</span>
-        </Link>
-      ))}
-    </div>
+    <>
+      <p className="mb-4 text-sm text-[var(--color-text-secondary)]" data-testid="labs-note">
+        {t.labs.note}
+      </p>
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {labs.map((lab) => (
+          <Link key={lab.href} href={lab.href} className={cardClass}>
+            <span className="font-mono text-xs text-[var(--color-accent)]">{lab.meta}</span>
+            <span className="text-base font-semibold text-[var(--color-text-primary)]">
+              {lab.title}
+            </span>
+            <span className="text-sm text-[var(--color-text-secondary)]">{lab.text}</span>
+          </Link>
+        ))}
+      </div>
+    </>
   );
 }
 
@@ -48,10 +53,10 @@ export function LabCards() {
 export function LabsSection() {
   const t = useT();
   return (
-    <section id="labs" aria-labelledby="labs-heading" className="mt-12">
+    <section id="labs" aria-labelledby="labs-heading" className="mt-2">
       <h2
         id="labs-heading"
-        className="mb-6 font-mono text-xs font-semibold tracking-widest text-[var(--color-text-muted)] uppercase"
+        className="mb-2 font-mono text-xs font-semibold tracking-widest text-[var(--color-text-muted)] uppercase"
       >
         {t.labs.heading}
       </h2>
