@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 // Small markdown renderer without external dependencies. Supported blocks: headings (## ###),
-// "- " list items, GFM tables, horizontal rules (---) and fenced code blocks. Inline: **bold**, `code`.
+// "- " list items, numbered lists (1. ), GFM tables, horizontal rules (---) and fenced code blocks. Inline: **bold**, `code`.
 
 const TABLE_SEPARATOR = /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/;
 
@@ -99,6 +99,25 @@ export function SimpleMarkdown({ content }: { content: string }) {
       }
       i--;
       blocks.push(<Table key={key} header={header} rows={rows} />);
+      continue;
+    }
+
+    if (/^\d+\. /.test(line)) {
+      const items: string[] = [];
+      while (i < lines.length && /^\d+\. /.test(lines[i])) {
+        items.push(lines[i].replace(/^\d+\. /, ""));
+        i++;
+      }
+      i--;
+      blocks.push(
+        <ol key={key} className="ml-4 list-decimal">
+          {items.map((item, n) => (
+            <li key={n} className="text-sm leading-relaxed text-[var(--color-text-secondary)]">
+              <InlineMarkdown text={item} />
+            </li>
+          ))}
+        </ol>
+      );
       continue;
     }
 

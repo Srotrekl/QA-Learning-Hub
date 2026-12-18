@@ -13,7 +13,13 @@ async function loadTopic(slug: string): Promise<Topic> {
 // not shown as raw text.
 
 const HAS_TABLE = /^\s*\|.*\|\s*\n\s*\|[\s:|-]+\|/m;
+const HAS_ORDERED_LIST = /^\d+\. /m;
 const HAS_FENCE = /^\s*```/m;
+
+// Numbered lines inside a code fence are code, not a list.
+function stripFences(source: string): string {
+  return source.replace(/^\s*```[\s\S]*?^\s*```/gm, "");
+}
 
 for (const lang of ["en", "cs"] as const) {
   for (const slug of getAllSlugs()) {
@@ -39,6 +45,9 @@ for (const lang of ["en", "cs"] as const) {
         await expect(panel.locator("table").first()).toBeVisible();
       } else {
         await expect(panel.locator("table")).toHaveCount(0);
+      }
+      if (HAS_ORDERED_LIST.test(stripFences(source))) {
+        await expect(panel.locator("ol").first()).toBeVisible();
       }
       if (HAS_FENCE.test(source)) {
         await expect(panel.locator("pre").first()).toBeVisible();
