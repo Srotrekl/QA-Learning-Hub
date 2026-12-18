@@ -400,7 +400,7 @@ def test_delete_booking_without_auth_returns_403(created_booking_id: int):
     },
   ],
 
-  relatedRepoUrl: "https://github.com/Srotrekl/qa-automation-showcase",
+  relatedRepoUrl: "https://github.com/Srotrekl/QA_automation_showcase",
 
   cs: {
     summary:

@@ -350,7 +350,7 @@ jobs:
     },
   ],
 
-  relatedRepoUrl: "https://github.com/Srotrekl/qa-automation-showcase",
+  relatedRepoUrl: "https://github.com/Srotrekl/QA_automation_showcase",
 
   cs: {
     summary:

@@ -28,8 +28,8 @@
 
 Používej pouze tyto ověřené URL, žádné jiné nevymýšlej:
 
-- `https://github.com/Srotrekl/llm-qa-playground`
-- `https://github.com/Srotrekl/qa-automation-showcase`
+- `https://github.com/Srotrekl/llm_qa_playground`
+- `https://github.com/Srotrekl/QA_automation_showcase`
 - `https://github.com/Srotrekl/k6-performance-showcase`
 
 ### Python kód

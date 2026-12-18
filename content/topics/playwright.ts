@@ -147,7 +147,7 @@ console.log("\\nKey insight: Playwright getByRole only matches VISIBLE elements 
         "toBeAttached only confirms the element is in the DOM. toBeVisible additionally requires it to be visible (not hidden via CSS, has non-zero dimensions). A hidden input is attached but not visible — toBeVisible would fail on it.",
     },
   ],
-  relatedRepoUrl: "https://github.com/Srotrekl/qa-automation-showcase",
+  relatedRepoUrl: "https://github.com/Srotrekl/QA_automation_showcase",
 
   cs: {
     summary:

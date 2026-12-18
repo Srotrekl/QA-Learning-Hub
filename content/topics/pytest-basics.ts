@@ -123,7 +123,7 @@ def test_is_adult(age, expected):
         "By default pytest collects test files named test_*.py or *_test.py. Test functions must start with test_. This is configurable in pytest.ini but the defaults are the standard convention.",
     },
   ],
-  relatedRepoUrl: "https://github.com/Srotrekl/qa-automation-showcase",
+  relatedRepoUrl: "https://github.com/Srotrekl/QA_automation_showcase",
 
   cs: {
     summary: "Základy pytestem: fixtures, parametrize, markery a struktura testovacích projektů.",
